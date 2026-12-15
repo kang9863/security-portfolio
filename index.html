@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="강문식의 보안 포트폴리오. AI 버그바운티 오케스트레이터 HAUNT와 트러블슈팅 3편, 웹·모바일 보안 분석 보고서와 AI 도구 활용 기록을 소개합니다."><meta name="theme-color" content="#0f1412"><title>강문식 | 보안 포트폴리오 · HAUNT AI 버그바운티 오케스트레이터</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="styles.css?v=20261215-haunt-2"><script src="common.js?v=20261215-haunt-2" defer></script><script src="app.js?v=20261215-haunt-2" defer></script></head><body id="home"><a class="skip-link" href="#main">본문으로 이동</a><header class="site-header"><div class="page-shell header-inner"><a class="brand" href="./"><span class="brand-mark">K</span><span>강문식<small>Security Portfolio</small></span></a><button class="menu-toggle" data-menu-button aria-expanded="false" aria-controls="site-menu" aria-label="메뉴 열기">☰</button><nav id="site-menu" aria-label="주요 메뉴"><a href="./#haunt">HAUNT</a><a href="./#troubleshooting">트러블슈팅</a><a href="./#projects">대표 문서</a><a href="./#ai">AI 경험</a><a href="./#reports">전체 자료</a><a href="./#docs">치트시트</a><a href="./#about">교육·연락</a></nav></div></header><main id="main">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="강문식의 보안 포트폴리오. AI 버그바운티 오케스트레이터 HAUNT와 트러블슈팅 3편, 웹·모바일 보안 분석 보고서와 AI 도구 활용 기록을 소개합니다."><meta name="theme-color" content="#0f1412"><title>강문식 | 보안 포트폴리오 · HAUNT AI 버그바운티 오케스트레이터</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="styles.css?v=20261215-haunt-3"><script src="common.js?v=20261215-haunt-3" defer></script><script src="app.js?v=20261215-haunt-3" defer></script><link rel="stylesheet" href="assets/haunt/preview.css?v=3"><script src="assets/haunt/preview.js?v=3" defer></script></head><body id="home"><a class="skip-link" href="#main">본문으로 이동</a><header class="site-header"><div class="page-shell header-inner"><a class="brand" href="./"><span class="brand-mark">K</span><span>강문식<small>Security Portfolio</small></span></a><button class="menu-toggle" data-menu-button aria-expanded="false" aria-controls="site-menu" aria-label="메뉴 열기">☰</button><nav id="site-menu" aria-label="주요 메뉴"><a href="./#haunt">HAUNT</a><a href="./#troubleshooting">트러블슈팅</a><a href="./#projects">대표 문서</a><a href="./#ai">AI 경험</a><a href="./#reports">전체 자료</a><a href="./#docs">치트시트</a><a href="./#about">교육·연락</a></nav></div></header><main id="main">
 <section class="intro" id="haunt" aria-labelledby="intro-title">
  <div class="page-shell intro-layout">
   <div class="project-lead">
@@ -20,7 +20,10 @@
   </div>
   <figure class="project-map" aria-label="HAUNT의 네 가지 역할">
    <div class="map-art" role="group" aria-label="항목을 선택해 설명 보기">
-    <img width="800" height="520" fetchpriority="high" src="assets/haunt/orchestration.svg" alt="HAUNT를 중심으로 연결된 네 가지 역할">
+    <picture>
+     <source media="(prefers-reduced-motion: no-preference)" srcset="assets/haunt/orchestration.svg?v=3#flow">
+     <img width="800" height="520" fetchpriority="high" src="assets/haunt/orchestration.svg" alt="HAUNT를 중심으로 연결된 네 가지 역할">
+    </picture>
     <button type="button" data-role="agents" aria-label="AI 에이전트" aria-controls="role-agents" aria-pressed="true"></button>
     <button type="button" data-role="progress" aria-label="진행 상황" aria-controls="role-progress" aria-pressed="false"></button>
     <button type="button" data-role="review" aria-label="결과 검토" aria-controls="role-review" aria-pressed="false"></button>
@@ -39,25 +42,117 @@
    </figcaption>
   </figure>
  </div>
- <dialog id="screens" class="preview" aria-labelledby="screens-title">
-  <div class="preview-bar">
-   <h2 id="screens-title" class="preview-title"><span aria-hidden="true">◆</span> HAUNT</h2>
+ <dialog id="screens" class="preview" aria-labelledby="screens-title" data-layout="wide">
+  <header class="preview-bar">
+   <h2 id="screens-title" class="preview-title"><span aria-hidden="true">◆</span> HAUNT <small>예시</small></h2>
    <div role="group" aria-label="터미널 창 크기" class="switch">
-    <button type="button" data-preview="wide" aria-pressed="true" aria-controls="preview-wide">넓은 창</button>
-    <button type="button" data-preview="split" aria-pressed="false" aria-controls="preview-split">분할 창</button>
+    <button type="button" data-preview="wide" aria-pressed="true">넓은 창</button>
+    <button type="button" data-preview="split" aria-pressed="false">분할 창</button>
    </div>
-   <form method="dialog"><button type="submit" class="preview-close" aria-label="화면 닫기" autofocus>×</button></form>
+   <button type="button" id="demo-settings" aria-controls="demo-options" aria-expanded="false">
+    <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>설정
+   </button>
+   <form method="dialog"><button type="submit" class="preview-close" aria-label="화면 닫기">×</button></form>
+  </header>
+  <form id="demo-options" hidden>
+   <fieldset>
+    <legend>강조색</legend>
+    <label><input type="radio" name="accent" value="mint" checked>민트</label>
+    <label><input type="radio" name="accent" value="blue">블루</label>
+    <label><input type="radio" name="accent" value="violet">보라</label>
+   </fieldset>
+   <fieldset>
+    <legend>표시 밀도</legend>
+    <label><input type="radio" name="density" value="normal" checked>기본</label>
+    <label><input type="radio" name="density" value="compact">촘촘하게</label>
+   </fieldset>
+   <fieldset>
+    <legend>글자 크기</legend>
+    <label><input type="radio" name="size" value="normal" checked>기본</label>
+    <label><input type="radio" name="size" value="large">크게</label>
+   </fieldset>
+   <div><button type="reset">기본값</button><button type="button" id="demo-done">완료</button></div>
+  </form>
+  <div class="demo-nav" role="group" aria-label="HAUNT 예시 탭">
+   <button data-page="overview" aria-pressed="true" autofocus><span>1 Dashboard</span><small>요약</small></button>
+   <button data-page="progress" aria-pressed="false"><span>2 Pipeline</span><small>진행</small></button>
+   <button data-page="checks" aria-pressed="false"><span>3 Findings</span><small>검토</small></button>
+   <button data-page="sizes" aria-pressed="false"><span>4 Targets</span><small>대상</small></button>
+   <button data-page="summary" aria-pressed="false"><span>5 Report</span><small>보고서</small></button>
+   <button data-page="agents" aria-pressed="false"><span>6 Decepticon</span><small>활동</small></button>
   </div>
-   <div class="preview-body" aria-live="polite">
-    <a id="preview-wide" href="assets/haunt/dashboard-wide.png" target="_blank" rel="noopener">
-     <img src="assets/haunt/dashboard-wide.png" width="1464" height="924" loading="lazy" alt="HAUNT의 두 열 화면에 작업, 리뷰와 최근 활동을 나란히 배치한 모습">
-     <span class="preview-foot"><span>120 × 36 &nbsp;·&nbsp; 예시 데이터</span><span>원본 보기 ↗</span></span>
-    </a>
-    <a id="preview-split" href="assets/haunt/dashboard-split.png" target="_blank" rel="noopener" hidden>
-     <img src="assets/haunt/dashboard-split.png" width="684" height="674" loading="lazy" alt="55칸에 맞춰 요약과 작업, 리뷰, 활동, 시스템을 차례대로 쌓은 HAUNT">
-     <span class="preview-foot"><span>55 × 26 &nbsp;·&nbsp; 예시 데이터</span><span>원본 보기 ↗</span></span>
-    </a>
-   </div>
+  <div class="demo-body">
+   <section data-view="overview" aria-label="작업 요약">
+    <div class="demo-stats">
+     <button data-page="checks"><b data-left>02</b>확인 필요</button>
+     <button data-page="progress"><b>03</b>작업 중</button>
+     <button data-page="summary"><b>04</b>열린 PR</button>
+    </div>
+    <div class="demo-grid">
+     <button class="demo-panel" data-page="agents">
+      <strong>AGENTS <i>3 active ↗</i></strong>
+      <span><b>● Codex</b>카드 높이 조정<i data-status="cards">확인 필요</i></span>
+      <span><b>● Claude</b>로그 검색 개선<i>작업 중</i></span>
+      <span><b>● Codex</b>분할 창 정렬<i>작업 중</i></span>
+     </button>
+     <button class="demo-panel" data-page="checks">
+      <strong>REVIEW / PR <i>검토 열기 ↗</i></strong>
+      <span><b>#84</b>위젯 레이아웃<i data-status="cards">확인 필요</i></span>
+      <span><b>#79</b>화면 비교<i data-status="split">확인 필요</i></span>
+      <span><b>#76</b>렌더 오류 처리<i>작업 중</i></span>
+     </button>
+     <button class="demo-panel" data-page="progress">
+      <strong>ACTIVITY <i>진행 보기 ↗</i></strong>
+      <span><b>11:38</b>빌드 완료</span>
+      <span><b>11:31</b>테마 적용</span>
+      <span><b>11:24</b>PR #84 등록</span>
+     </button>
+     <div class="demo-panel">
+      <strong>SYSTEM <i>예시 수치</i></strong>
+      <span><b>CPU</b>18% <meter value="18" max="100" aria-label="CPU 사용률"></meter></span>
+      <span><b>RAM</b>36% <meter value="36" max="100" aria-label="메모리 사용률"></meter></span>
+      <span><b>LOCAL</b>정상<i>2.4 GB</i></span>
+     </div>
+    </div>
+   </section>
+   <section data-view="progress" class="demo-panel" hidden>
+    <strong>PIPELINE <i>화면 개선 작업</i></strong>
+    <h3>세 작업의 진행 상황</h3>
+    <span>카드 높이 조정 <meter aria-label="카드 높이 조정" value="90" max="100"></meter>90%</span>
+    <span>로그 검색 개선 <meter aria-label="로그 검색 개선" value="65" max="100"></meter>65%</span>
+    <span>분할 창 정렬 <meter aria-label="분할 창 정렬" value="40" max="100"></meter>40%</span>
+    <button data-page="checks">검토 항목 보기 →</button>
+   </section>
+   <section data-view="checks" class="demo-panel" hidden>
+    <strong>FINDINGS <i>남은 검토 <b data-left>02</b>건</i></strong>
+    <h3>검토한 항목을 체크해 보세요</h3>
+    <label><input type="checkbox" value="cards"><b>#84</b> 카드 아래 테두리가 잘리지 않습니다.</label>
+    <label><input type="checkbox" value="split"><b>#79</b> 55칸 화면에서 제목과 상태가 겹치지 않습니다.</label>
+    <button data-page="summary">보고서에서 확인 →</button>
+   </section>
+   <section data-view="sizes" class="demo-panel" hidden>
+    <strong>TARGETS <i>화면 비교</i></strong>
+    <h3>미리 볼 화면을 선택하세요</h3>
+    <button data-size="wide">넓은 창 · 120 × 36 원본 기준 ↗</button>
+    <button data-size="split">분할 창 · 55 × 26 원본 기준 ↗</button>
+   </section>
+   <section data-view="summary" class="demo-panel" hidden>
+    <strong>REPORT <i>예시 보고서</i></strong>
+    <h3>HAUNT 화면 검토 기록</h3>
+    <p>열린 PR 4건 중 화면 확인이 필요한 두 건입니다.</p>
+    <span><b>#84</b>위젯 레이아웃<i data-status="cards">확인 필요</i></span>
+    <span><b>#79</b>화면 비교<i data-status="split">확인 필요</i></span>
+    <button data-page="checks">검토 상태 변경 →</button>
+   </section>
+   <section data-view="agents" class="demo-panel" hidden>
+    <strong>DECEPTICON <i>예시 활동 기록</i></strong>
+    <h3>에이전트 작업 메모</h3>
+    <details open data-default-open><summary>Codex · 카드 높이 조정</summary><p>부모 영역의 높이에 맞춰 카드 아래 테두리를 다시 표시했습니다.</p></details>
+    <details><summary>Claude · 로그 검색 개선</summary><p>검색 결과가 비었을 때 표시할 안내 문구를 확인하고 있습니다.</p></details>
+    <details><summary>Codex · 분할 창 정렬</summary><p>좁은 창에서 한글 제목과 상태 사이의 여백을 비교하고 있습니다.</p></details>
+   </section>
+  </div>
+  <footer class="preview-foot"><span>체험용 데이터 · 닫으면 초기화</span><a href="assets/haunt/dashboard-wide.png" target="_blank" rel="noopener">원본 보기 ↗</a></footer>
  </dialog>
 </section>
 <section id="troubleshooting" class="section section-muted" aria-labelledby="trouble-title">

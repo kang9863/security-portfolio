@@ -111,7 +111,7 @@
 #role-progress strong {color:#77d9ff}
 #role-review strong {color:#ffc469}
 #role-report strong {color:#bdabff}
-/* Dashboard screenshots, available independently of the project map */
+/* Portfolio preview dialog */
 .preview {
  width:min(980px,94vw);max-width:94vw;
  max-height:94dvh;
@@ -134,11 +134,6 @@ html:has(.preview[open]) {overflow:hidden}
 .switch button {border:none;padding:6px 13px;border-radius:6px;color:var(--muted);font-size:13px;font-weight:600;background:transparent}
 .switch button[aria-pressed="true"] {color:#a3f9c7;background:#254934}
 .switch button:hover {color:white}
-.preview-body a {display:block;border-radius:0 0 15px 15px}
-.preview-body img {display:block;width:100%;max-height:calc(94dvh - 128px);height:auto;object-fit:contain;padding:8px}
-.preview-foot {font-size:12px;color:var(--muted);padding:10px 17px;border-top:1px solid var(--line)}
-.preview-foot span+span {color:var(--green)}
-.preview-body a:hover .preview-foot span+span {text-decoration:underline}
 .issue-list {border-top:1px solid var(--line)}
 .issue-list a {
  display:grid;
@@ -205,7 +200,6 @@ html:has(.preview[open]) {overflow:hidden}
  .filter-row button {padding:7px 10px}
 }
 @media (max-width:600px) {
- .preview-body img {padding:4px}
  .intro-index a {white-space:nowrap}
  .intro-index {justify-content:space-between}
  .preview-title {font-size:12px}

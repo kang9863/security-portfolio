@@ -1,7 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" role="img" aria-labelledby="title description">
+<svg id="flow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" role="img" aria-labelledby="title description">
   <title id="title">HAUNT · AI 버그바운티 오케스트레이터</title>
   <desc id="description">중앙에 HAUNT를 두고 AI 에이전트, 진행 상황, 결과 검토, 보고서가 연결된 개념도</desc>
+  <style>
+    .beam { display: none }
+    @media (prefers-reduced-motion: no-preference) {
+      svg:target .beam { display: inline; stroke: currentColor; stroke-linecap: round }
+      /* Each stroke ends at the same point. Shorter strokes brighten the tip. */
+      .beam use {
+        stroke-dasharray: var(--length) 200;
+        animation: travel 3.2s linear var(--delay) infinite;
+      }
+      .halo { --length: 24px; stroke-width: 15; filter: url(#glow) }
+      .trail { --length: 32px; stroke-width: 4; stroke-opacity: .75 }
+      .core { --length: 16px; stroke-width: 5; stroke: #fff; stroke-opacity: .55 }
+      .tip { --length: 1px; stroke-width: 8; stroke: #fff }
+      @keyframes travel {
+        from { stroke-dashoffset: var(--length); opacity: 0 }
+        8%, 61% { opacity: 1 }
+        83%, to { stroke-dashoffset: calc(var(--length) - 134px); opacity: 0 }
+      }
+    }
+  </style>
   <defs>
+    <!-- Start under the chip edge. Reflect these two tracks for the right side. -->
+    <path id="upper" pathLength="100" d="M312 162.57 242 94H168"/>
+    <path id="lower" pathLength="100" d="M284 336.47 240 378H168"/>
     <radialGradient id="field">
       <stop stop-color="#00ef9e" stop-opacity=".19"/>
       <stop offset=".68" stop-color="#00ce91" stop-opacity=".04"/>
@@ -63,14 +86,37 @@
     <use href="#plus" x="248" y="415"/><use href="#plus" x="552" y="415"/>
   </g>
   <g stroke-width="2.6" fill="none" stroke-linejoin="round">
-    <path d="M168 94H242L340 190" stroke="#5cecb1"/>
-    <path d="M632 94H558L460 190" stroke="#77d9ff"/>
-    <path d="M168 378H240L329 294" stroke="#ffc469"/>
-    <path d="M632 378H560L471 294" stroke="#bdabff"/>
+    <use href="#upper" stroke="#5cecb1"/>
+    <use href="#lower" stroke="#ffc469"/>
+    <g transform="translate(800 0) scale(-1 1)">
+      <use href="#upper" stroke="#77d9ff"/>
+      <use href="#lower" stroke="#bdabff"/>
+    </g>
     <path d="M180 106H237L335 202M620 106H563L465 202M180 366H235L324 282M620 366H565L476 282" stroke="#6de6c0" stroke-width="1" opacity=".42"/>
   </g>
   <use href="#dot" x="242" y="94" color="#5cecb1"/><use href="#dot" x="558" y="94" color="#77d9ff"/>
   <use href="#dot" x="240" y="378" color="#ffc469"/><use href="#dot" x="560" y="378" color="#bdabff"/>
+
+  <g fill="none" stroke-linejoin="round">
+    <g class="beam" color="#5cecb1" style="--delay: -.4s">
+      <use class="halo" href="#upper"/><use class="trail" href="#upper"/>
+      <use class="core" href="#upper"/><use class="tip" href="#upper"/>
+    </g>
+    <g class="beam" color="#ffc469" style="--delay: -1.2s">
+      <use class="halo" href="#lower"/><use class="trail" href="#lower"/>
+      <use class="core" href="#lower"/><use class="tip" href="#lower"/>
+    </g>
+    <g transform="translate(800 0) scale(-1 1)">
+      <g class="beam" color="#77d9ff" style="--delay: -2.8s">
+        <use class="halo" href="#upper"/><use class="trail" href="#upper"/>
+        <use class="core" href="#upper"/><use class="tip" href="#upper"/>
+      </g>
+      <g class="beam" color="#bdabff" style="--delay: -2s">
+        <use class="halo" href="#lower"/><use class="trail" href="#lower"/>
+        <use class="core" href="#lower"/><use class="tip" href="#lower"/>
+      </g>
+    </g>
+  </g>
 
   <g transform="translate(400 287)">
     <use href="#plate" y="44" stroke="#4ce7aa" stroke-width="1.6" stroke-dasharray="5 7" fill="none" opacity=".66"/>

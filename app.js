@@ -34,7 +34,7 @@ document.querySelector('#reset-filters').addEventListener('click',()=>{category=
 previous.addEventListener('click',()=>{page--;update();});next.addEventListener('click',()=>{page++;update();});
 update();
 
-// The illustration and the terminal screenshots each have a group of choices.
+// Select a role on the project illustration.
 function setupChoices(selector, onSelect) {
  const choices = Array.from(document.querySelectorAll(selector));
  for (const choice of choices) {
@@ -57,22 +57,4 @@ for (const arrow of document.querySelectorAll('.map-controls button')) {
   const index = roles.findIndex(button => button.getAttribute('aria-pressed') === 'true');
   roles[(index + Number(arrow.dataset.step) + roles.length) % roles.length].click();
  });
-}
-setupChoices('[data-preview]');
-const screens = document.querySelector('#screens');
-if (typeof screens.showModal === 'function') {
- document.querySelector('[data-preview-open]').addEventListener('click', event => {
-  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  screens.showModal();
- });
- screens.addEventListener('click', event => {
-  if (event.target !== screens) return;
-  const box = screens.getBoundingClientRect();
-  if (event.clientX < box.left || event.clientX > box.right ||
-      event.clientY < box.top || event.clientY > box.bottom) screens.close();
- });
- if (matchMedia('(max-width: 600px)').matches) {
-  screens.querySelector('[data-preview="split"]').click();
- }
 }
