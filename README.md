@@ -2,19 +2,17 @@
 
 [포트폴리오 보기](https://kang9863.github.io/security-portfolio/) · [전체 자료 검색](https://kang9863.github.io/security-portfolio/#reports) · [공개 기준](SECURITY.md)
 
-웹과 모바일 보안을 공부하며 관찰한 현상과 그 원인을 구분해 기록합니다. 직접 쓰는 도구도 만듭니다. 최근에는 터미널 창을 나눠 써도 중요한 숫자가 보이도록 HAUNT의 화면을 다듬었습니다.
+웹과 모바일 보안을 공부하는 강문식입니다. 여러 AI 에이전트의 작업을 조율하고 제가 검토할 결과를 한곳에 모으기 위해 **AI 버그바운티 오케스트레이터 HAUNT**를 만들었습니다.
 
-이 저장소에는 보고서와 개발 기록 36편, 치트시트 7편, 안내 문서 2편이 있습니다. 아래에서 관심 있는 주제부터 읽을 수 있습니다.
+## HAUNT · AI 버그바운티 오케스트레이터
 
-## 개인 프로젝트 · HAUNT
+에이전트가 작업을 마쳐도 제가 결과를 검토하는 일은 남습니다. HAUNT에서는 **작업의 진행 상태**와 **검토가 필요한 항목**을 구분합니다. 진행 중인 작업은 Pipeline에서, 항목별 근거는 Findings에서, 정리한 내용은 Report에서 확인합니다.
 
-**터미널 폭이 55칸이라면 어떤 정보를 남겨야 할까요?** 확인이 필요한 항목과 진행 중인 작업을 맨 위에 놓고, 남은 공간에 따라 패널 배치와 숫자 크기를 바꿨습니다.
+[![HAUNT를 중심으로 연결된 AI 에이전트, 진행 상황, 결과 검토, 보고서](assets/haunt/orchestration.svg)](reports/haunt-dashboard.md)
 
-[HAUNT 개발기 읽기](reports/haunt-dashboard.md) · [넓은 창과 분할 창 비교](https://kang9863.github.io/security-portfolio/#haunt)
+[프로젝트 소개와 설계 결정](reports/haunt-dashboard.md) · [넓은 창](assets/haunt/dashboard-wide.png) · [분할 창](assets/haunt/dashboard-split.png)
 
-[![예시 데이터로 렌더링한 HAUNT의 120열 화면](assets/haunt/dashboard-wide.png)](reports/haunt-dashboard.md)
-
-저는 불편한 지점을 찾고 화면에 남길 정보와 배치를 결정했습니다. Python·Textual 표시 코드와 TCSS 수정, 화면 크기별 테스트에 Codex를 활용했습니다. 공개 화면에는 가상 데이터만 사용했습니다.
+저는 첫 화면에 어떤 정보를 남길지 정하고, 실제 사용 중 발견한 문제를 정리했습니다. Python·Textual 표시 코드와 TCSS 수정, 화면 크기별 테스트에 Codex를 활용했습니다. 공개한 화면에는 예시 데이터만 사용했습니다.
 
 ## 트러블슈팅
 

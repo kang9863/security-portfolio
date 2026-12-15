@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" role="img" aria-labelledby="title description">
+  <title id="title">HAUNT · AI 버그바운티 오케스트레이터</title>
+  <desc id="description">중앙에 HAUNT를 두고 AI 에이전트, 진행 상황, 결과 검토, 보고서가 연결된 개념도</desc>
+  <defs>
+    <radialGradient id="field">
+      <stop stop-color="#00ef9e" stop-opacity=".19"/>
+      <stop offset=".68" stop-color="#00ce91" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#009666" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="face" x2=".8" y2="1">
+      <stop stop-color="#307459"/><stop offset=".44" stop-color="#103f35"/><stop offset="1" stop-color="#091a19"/>
+    </linearGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#52ffbb"/><stop offset=".43" stop-color="#0cae82"/><stop offset=".51" stop-color="#97ffdf"/><stop offset="1" stop-color="#48e3f0"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#103b2f"/><stop offset=".44" stop-color="#0d2b25"/><stop offset=".5" stop-color="#1f5543"/><stop offset=".51" stop-color="#071f1d"/><stop offset="1" stop-color="#153a39"/>
+    </linearGradient>
+    <linearGradient id="letter" x2=".8" y2="1">
+      <stop stop-color="#e6fff3"/><stop offset=".46" stop-color="#73ffc0"/><stop offset="1" stop-color="#10dca7"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.25" fill="#8deac5" opacity=".22"/>
+    </pattern>
+    <pattern id="mesh" width="64" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 0 64 32M0 32 64 0" fill="none" stroke="#52eab0" stroke-opacity=".17"/>
+    </pattern>
+    <filter id="glow" x="-60%" y="-100%" width="220%" height="300%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <path id="plate" d="M-158 -10 -19 -87 Q0 -97 19 -87L158 -10 Q176 0 158 10L19 87 Q0 97 -19 87L-158 10Q-176 0 -158 -10Z"/>
+    <g id="chip">
+      <path d="M-167 0v19q0 6 9 11l139 77q19 10 38 0l139-77q9-5 9-11V0" fill="url(#edge)" stroke="#4b8b7b" stroke-width="1.5"/>
+      <use href="#plate" fill="url(#face)" stroke="url(#rim)" stroke-width="2"/>
+      <use href="#plate" fill="url(#mesh)"/>
+      <use href="#plate" transform="scale(.92)" fill="none" stroke="#acffdf" stroke-opacity=".35" stroke-width="1.5"/>
+      <path d="m-127 37 28 15m8 5 8 4m8 5 8 4" stroke="#63ffd1" stroke-width="3.5"/>
+      <path d="m129 36-21 12m-8 4-6 4" stroke="#46dbe4" stroke-width="3.5"/>
+    </g>
+    <path id="monogram" d="M-60 -58H-21V-17H21V-58H60V44L46 58H21V17H-21V58H-60Z"/>
+    <g id="pad">
+      <circle r="48" fill="currentColor" opacity=".075"/>
+      <circle r="40" fill="#0a1b18" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M-47 0a47 47 0 0 1 47-47M47 0A47 47 0 0 1 0 47" fill="none" stroke="currentColor" stroke-width="2"/>
+    </g>
+    <g id="dot">
+      <circle r="10" fill="currentColor" filter="url(#glow)"/>
+      <circle r="4.4" fill="currentColor" stroke="#e0fff6"/>
+    </g>
+    <path id="plus" d="M-6 0H6M0-6V6" stroke="#78c7a9" stroke-width="1.4"/>
+  </defs>
+
+  <rect width="800" height="520" fill="url(#field)"/>
+  <ellipse cx="400" cy="249" rx="375" ry="241" fill="url(#dots)"/>
+  <g fill="none" stroke="#54c0a0" opacity=".34">
+    <ellipse cx="400" cy="258" rx="370" ry="172" stroke-dasharray="2 10" stroke-width="2.2"/>
+    <ellipse cx="400" cy="258" rx="322" ry="202" stroke-dasharray="10 10"/>
+    <path d="M210 260 400 150 590 260 400 373Z" stroke-width="2"/>
+  </g>
+  <g opacity=".7">
+    <use href="#plus" x="55" y="251"/><use href="#plus" x="745" y="251"/>
+    <use href="#plus" x="400" y="56"/><use href="#plus" x="400" y="460"/>
+    <use href="#plus" x="248" y="415"/><use href="#plus" x="552" y="415"/>
+  </g>
+  <g stroke-width="2.6" fill="none" stroke-linejoin="round">
+    <path d="M168 94H242L340 190" stroke="#5cecb1"/>
+    <path d="M632 94H558L460 190" stroke="#77d9ff"/>
+    <path d="M168 378H240L329 294" stroke="#ffc469"/>
+    <path d="M632 378H560L471 294" stroke="#bdabff"/>
+    <path d="M180 106H237L335 202M620 106H563L465 202M180 366H235L324 282M620 366H565L476 282" stroke="#6de6c0" stroke-width="1" opacity=".42"/>
+  </g>
+  <use href="#dot" x="242" y="94" color="#5cecb1"/><use href="#dot" x="558" y="94" color="#77d9ff"/>
+  <use href="#dot" x="240" y="378" color="#ffc469"/><use href="#dot" x="560" y="378" color="#bdabff"/>
+
+  <g transform="translate(400 287)">
+    <use href="#plate" y="44" stroke="#4ce7aa" stroke-width="1.6" stroke-dasharray="5 7" fill="none" opacity=".66"/>
+    <use href="#chip"/>
+    <use href="#plate" y="-7" stroke="#36ffc0" stroke-width="9" fill="none" filter="url(#glow)"/>
+    <use href="#plate" y="-6" stroke="#7effd7" stroke-width="4" fill="#053830"/>
+  </g>
+  <g transform="translate(400 248)">
+    <use href="#chip"/>
+    <use href="#plate" y="-7" stroke="#4dffc8" stroke-width="9" fill="none" filter="url(#glow)"/>
+    <use href="#plate" y="-6" stroke="#6befc9" stroke-width="4" fill="#064f3b"/>
+  </g>
+  <g transform="translate(400 209)">
+    <use href="#chip"/>
+    <use href="#monogram" transform="matrix(.94 .54 -.94 .54 0 0)" fill="#00cc88" filter="url(#glow)"/>
+    <use href="#monogram" transform="matrix(.94 .54 -.94 .54 0 0)" fill="#088463"/>
+    <use href="#monogram" transform="matrix(.94 .54 -.94 .54 0 -5)" fill="#17c892"/>
+    <use href="#monogram" transform="matrix(.94 .54 -.94 .54 0 -10)" fill="url(#letter)" stroke="#bdffe3" stroke-width="1.5"/>
+  </g>
+  <g stroke="currentColor" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <g transform="translate(120 94)" color="#69f9b4">
+      <use href="#pad" stroke="none"/><path d="M0-15V-23M-24 0V8M24 0V8"/>
+      <rect x="-18" y="-14" width="36" height="31" rx="8"/><path d="M-7-2v6M7-2v6"/>
+    </g>
+    <g transform="translate(680 94)" color="#77d9ff">
+      <use href="#pad" stroke="none"/><path d="M-23 0h10l7-19L5 20l7-20h11"/>
+    </g>
+    <g transform="translate(120 378)" color="#ffc469">
+      <use href="#pad" stroke="none"/><circle r="20"/><path d="m-9 0 6 7 13-14"/>
+    </g>
+    <g transform="translate(680 378)" color="#bdabff">
+      <use href="#pad" stroke="none"/><path d="M-16-21H5L16-10V21H-16ZM5-20v11h10M-7 1H7M-7 10H4"/>
+    </g>
+  </g>
+  <g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif" text-anchor="middle" font-size="29" font-weight="700" fill="#ebfff6" style="paint-order:stroke" stroke="#081610" stroke-width="5">
+    <text x="120" y="184">AI 에이전트</text><text x="680" y="184">진행 상황</text>
+    <text x="120" y="468">결과 검토</text><text x="680" y="468">보고서</text>
+  </g>
+</svg>

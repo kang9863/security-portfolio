@@ -4,24 +4,27 @@
     {
       "id": "haunt-dashboard",
       "file": "reports/haunt-dashboard.md",
-      "title": "HAUNT · 55칸에 담은 터미널 대시보드",
-      "summary": "폭이 55칸으로 줄어도 확인할 일과 진행 중인 작업을 읽을 수 있도록 화면을 설계했습니다.",
+      "title": "HAUNT · AI 버그바운티 오케스트레이터",
+      "summary": "여러 AI 에이전트의 작업을 조율하고, 진행 상태와 사람이 검토할 결과를 구분해 보고서로 정리하는 개인 프로젝트입니다.",
       "type": "report",
       "tags": [
-        "engineering"
+        "engineering",
+        "ai"
       ],
       "label": "개인 프로젝트",
       "note": "",
       "headings": [
-        "어떤 정보를 먼저 남겼나",
+        "작업 완료와 검토 완료를 구분한 이유",
+        "대시보드에 남긴 두 숫자",
+        "창 크기에 따른 배치",
         "디자인에서 바꾼 세 가지",
         "제 역할과 AI를 활용한 부분",
         "세 가지 문제와 검증 범위",
         "다음에 확인할 것"
       ],
-      "minutes": 2,
+      "minutes": 3,
       "content": "content/haunt-dashboard.html",
-      "keywords": "HAUNT Textual 대시보드 분할 창 terminal TUI TCSS Python 어떤 정보를 먼저 남겼나 디자인에서 바꾼 세 가지 제 역할과 AI를 활용한 부분 세 가지 문제와 검증 범위 다음에 확인할 것",
+      "keywords": "HAUNT AI 버그바운티 오케스트레이터 버그 바운티 AI Bug Bounty Orchestrator 멀티 에이전트 오케스트레이션 Python Textual TCSS Herdr 대시보드 TUI 작업 완료와 검토 완료를 구분한 이유 대시보드에 남긴 두 숫자 창 크기에 따른 배치 디자인에서 바꾼 세 가지 제 역할과 AI를 활용한 부분 세 가지 문제와 검증 범위 다음에 확인할 것",
       "origin": "개인 개발 기록 · 2026.12"
     },
     {
@@ -363,7 +366,7 @@
       "id": "README",
       "file": "README.md",
       "title": "강문식 · 보안 포트폴리오",
-      "summary": "HAUNT 개발기와 트러블슈팅, 웹·모바일 보안 보고서, AI 도구 활용 기록을 한곳에 모았습니다.",
+      "summary": "AI 버그바운티 오케스트레이터 HAUNT와 트러블슈팅 세 편, 웹·모바일 보안 보고서와 AI 도구 활용 기록을 모았습니다.",
       "type": "guide",
       "tags": [
         "meta"
@@ -371,7 +374,7 @@
       "label": "안내 문서",
       "note": "",
       "headings": [
-        "개인 프로젝트 · HAUNT",
+        "HAUNT · AI 버그바운티 오케스트레이터",
         "트러블슈팅",
         "학습과 개발 기록",
         "보고서 목록",
@@ -381,7 +384,7 @@
       ],
       "minutes": 5,
       "content": "content/README.html",
-      "keywords": "포트폴리오 개인 프로젝트 · HAUNT 트러블슈팅 학습과 개발 기록 보고서 목록 치트시트 AI 도구와 프로젝트 기록 구성",
+      "keywords": "포트폴리오 HAUNT · AI 버그바운티 오케스트레이터 트러블슈팅 학습과 개발 기록 보고서 목록 치트시트 AI 도구와 프로젝트 기록 구성",
       "origin": "기존 공개 문서 보강"
     },
     {

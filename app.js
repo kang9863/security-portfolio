@@ -34,16 +34,45 @@ document.querySelector('#reset-filters').addEventListener('click',()=>{category=
 previous.addEventListener('click',()=>{page--;update();});next.addEventListener('click',()=>{page++;update();});
 update();
 
-// Use the stacked example first on phones. A manual choice survives resizing.
-const previews = Array.from(document.querySelectorAll('[data-preview]'));
-function selectPreview(name) {
- for (const button of previews) {
-  const selected = button.dataset.preview === name;
-  button.setAttribute('aria-pressed', String(selected));
-  document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+// The illustration and the terminal screenshots each have a group of choices.
+function setupChoices(selector, onSelect) {
+ const choices = Array.from(document.querySelectorAll(selector));
+ for (const choice of choices) {
+  choice.addEventListener('click', () => {
+   for (const button of choices) {
+    const selected = button === choice;
+    button.setAttribute('aria-pressed', String(selected));
+    document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+   }
+   if (onSelect) onSelect(choices.indexOf(choice));
+  });
+ }
+ return choices;
+}
+const roles = setupChoices('[data-role]', index => {
+ document.getElementById('map-current').textContent = String(index + 1).padStart(2, '0');
+});
+for (const arrow of document.querySelectorAll('.map-controls button')) {
+ arrow.addEventListener('click', () => {
+  const index = roles.findIndex(button => button.getAttribute('aria-pressed') === 'true');
+  roles[(index + Number(arrow.dataset.step) + roles.length) % roles.length].click();
+ });
+}
+setupChoices('[data-preview]');
+const screens = document.querySelector('#screens');
+if (typeof screens.showModal === 'function') {
+ document.querySelector('[data-preview-open]').addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  screens.showModal();
+ });
+ screens.addEventListener('click', event => {
+  if (event.target !== screens) return;
+  const box = screens.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right ||
+      event.clientY < box.top || event.clientY > box.bottom) screens.close();
+ });
+ if (matchMedia('(max-width: 600px)').matches) {
+  screens.querySelector('[data-preview="split"]').click();
  }
 }
-for (const button of previews) {
- button.addEventListener('click', () => selectPreview(button.dataset.preview));
-}
-if (matchMedia('(max-width: 600px)').matches) selectPreview('split');
