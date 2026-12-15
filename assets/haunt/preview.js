@@ -28,10 +28,7 @@
    tab.setAttribute('aria-pressed', String(active));
    if (focus && active) tab.focus({preventScroll:true});
   }
-  const overview = name === 'overview';
-  screenshot.hidden = !overview;
-  expand.hidden = overview;
-  if (overview) setExpanded(false);
+  screenshot.hidden = name !== 'overview';
   body.scrollTop = 0;
   page = name;
   syncReplay();
@@ -47,6 +44,7 @@
  const rowViews = ['review', 'report', 'agent'];
  const filter = find('#review-filter');
  const expand = find('#expand-record');
+ const discovered = new Set();
  let selected = findings[0].id;
  let severity = 'ALL';
  let reportMode = 'all';
@@ -64,6 +62,15 @@
   }
  }
  function buildRows() {
+  const panel = find('#overview-empty').parentElement;
+  for (const item of findings) {
+   const row = append(panel, 'span');
+   row.hidden = true;
+   append(row,'b',item.level,'level '+item.level.toLowerCase());
+   row.append(item.id);
+   append(row,'i').dataset.status = item.id;
+   item.summary = row;
+  }
   for (const view of rowViews) {
    const table = find('#'+view+'-rows');
    for (const item of findings) {
@@ -144,15 +151,32 @@
   find('#review-rate').textContent = Math.round(100 * done.length / findings.length)+'%';
   find('[data-report-meter]').value = done.length;
   find('[data-report-count]').textContent = '전체 '+findings.length+'건 · 검토 완료 '+done.length+'건 · 대기 '+waiting.length+'건';
-  for (const [key, group] of [['left',waiting],['done',done]]) {
-   for (const el of dialog.querySelectorAll('[data-'+key+']')) el.textContent = String(group.length).padStart(2,'0');
-  }
-  find('[data-pending-list]').textContent = waiting.join(' · ') || '없음';
-  find('[data-done-list]').textContent = done.join(' · ') || '없음';
-  find('[data-reviewed]').value = done.length;
-  for (const el of dialog.querySelectorAll('[data-fraction]')) el.textContent = done.length+' / '+findings.length;
+  find('[data-final-left]').textContent = two(waiting.length);
+  find('[data-final-fraction]').textContent = done.length+' / '+findings.length;
+  updateOverview();
   choose('data-severity',severity);
   choose('data-report-view',reportMode);
+ }
+ // The dashboard is a snapshot at the playhead. Review and report keep the
+ // full example available even when the replay has not reached a record yet.
+ function updateOverview() {
+  const waiting = [], done = [];
+  for (const item of findings) {
+   item.summary.hidden = !discovered.has(item.id);
+   if (!item.summary.hidden) (item.box.checked ? done : waiting).push(item.id);
+  }
+  const count = discovered.size;
+  find('#overview-empty').hidden = count > 0;
+  find('[data-found]').textContent = two(count);
+  find('[data-left]').textContent = two(waiting.length);
+  find('[data-done]').textContent = two(done.length);
+  find('[data-pending-list]').textContent = waiting.join(' · ') || '없음';
+  find('[data-done-list]').textContent = done.join(' · ') || '없음';
+  const meter = find('[data-reviewed]');
+  meter.max = Math.max(1,count);
+  meter.value = done.length;
+  meter.setAttribute('aria-valuetext',count ? count+'건 중 '+done.length+'건 검토 완료' : '발견 항목 없음');
+  find('[data-fraction]').textContent = done.length+' / '+count;
  }
  function clearFilters() {
   filter.value = 'all';
@@ -173,7 +197,7 @@
  const tracks = [...dialog.querySelectorAll('.replay-track')];
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
  const steps = [];
- let position = 0, current = 0, nextEntry = 0, count = 0;
+ let position = 0, current = 0, nextEntry = 0;
  let timer, startedAt;
  let paused = false;
  let page = 'overview';
@@ -245,7 +269,7 @@
   const rows = stepView === 'log'
    ? [[clock(start),position<start?'시작 예정':'단계 시작'],[clock(end),position<end?'종료 예정':'단계 완료']]
    : stepView === 'results'
-   ? [['실행 기록','#08'],['단계 상태',state],['현재까지 발견한 항목',count+'건']]
+   ? [['실행 기록','#08'],['단계 상태',state],['현재까지 발견한 항목',discovered.size+'건']]
    : [[position<start?'시작 예정':'시작',clock(start)],
       [position<end?'종료 예정':'종료',clock(end)],
       [position<end?'예상 소요 시간':'소요 시간',elapsed(end-start)]];
@@ -277,12 +301,13 @@
  function addEntry([at,source,message,index]) {
   const item = findings[index];
   if (item) {
-   count++;
+   discovered.add(item.id);
    const chip = find('#phase-counts .'+item.level.toLowerCase());
    chip.textContent = item.level+' 1';
    chip.classList.remove('empty');
    message = item.id+' · '+item.level+' · '+item.title;
   }
+  find('#agent-latest').textContent = message;
   for (const feed of feeds) {
    // Keep the reader's position when they scroll back through older events.
    const follow = feed.scrollHeight - feed.clientHeight - feed.scrollTop < 10;
@@ -300,7 +325,7 @@
   }
  }
  function drawReplay(force=false) {
-  const previous = current, previousCount = count;
+  const previous = current, previousCount = discovered.size;
   current = 0;
   while (current<durations.length-1 && starts[current+1]<=position) current++;
   const completed = position === total;
@@ -319,11 +344,14 @@
   }
   while (nextEntry<entries.length && entries[nextEntry][0]<=position) addEntry(entries[nextEntry++]);
   steps[current].time.textContent = elapsed(position-starts[current]);
-  if (!force && current===previous && previousCount===count && !completed) return;
+  if (force || previousCount!==discovered.size) {
+   find('#run-count').textContent = two(discovered.size);
+   find('#history-count').textContent = discovered.size;
+   updateOverview();
+  }
+  if (!force && current===previous && previousCount===discovered.size && !completed) return;
 
-  find('#run-count').textContent = two(count);
-  find('#history-count').textContent = count;
-  find('#run-stage').textContent = stageLabel(current);
+  for (const el of dialog.querySelectorAll('[data-run-stage]')) el.textContent = stageLabel(current);
   find('#agent-stage').textContent = '단계 '+stageLabel(current);
   steps.forEach(({button,label,time,part},i)=>{
    const state = i<current || completed ? '완료' : i===current ? '진행 중' : '대기';
@@ -344,7 +372,7 @@
  function syncReplay() {
   const completed = position===total;
   const playing = dialog.open && !document.hidden &&
-   (page==='progress'||page==='agents') && !completed && !paused;
+   (page==='overview'||page==='progress'||page==='agents') && !completed && !paused;
   if (playing && !timer) {
    startedAt = performance.now()-position*1000/speed;
    timer = setInterval(tick,200);
@@ -362,7 +390,8 @@
  function resetReplay(autoplay) {
   clearInterval(timer);
   timer = undefined;
-  position = current = nextEntry = count = 0;
+  position = current = nextEntry = 0;
+  discovered.clear();
   pinned = null;
   stepView = 'log';
   paused = !autoplay;

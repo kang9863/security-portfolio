@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="강문식의 보안 포트폴리오. AI 버그바운티 오케스트레이터 HAUNT의 여섯 가지 화면 구성, 웹·모바일 보안 보고서, AI 도구 활용 기록을 소개합니다."><meta name="theme-color" content="#0f1412"><title>강문식 | 보안 포트폴리오 · HAUNT AI 버그바운티 오케스트레이터</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="styles.css?v=20261215-haunt-4"><script src="common.js?v=20261215-haunt-4" defer></script><script src="app.js?v=20261215-haunt-4" defer></script><link rel="stylesheet" href="assets/haunt/preview.css?v=6"><script src="assets/haunt/preview.js?v=6" defer></script></head><body id="home"><a class="skip-link" href="#main">본문으로 이동</a><header class="site-header"><div class="page-shell header-inner"><a class="brand" href="./"><span class="brand-mark">K</span><span>강문식<small>Security Portfolio</small></span></a><button class="menu-toggle" data-menu-button aria-expanded="false" aria-controls="site-menu" aria-label="메뉴 열기">☰</button><nav id="site-menu" aria-label="주요 메뉴"><a href="./#haunt">HAUNT</a><a href="./#haunt-views">화면 구성</a><a href="./#projects">대표 문서</a><a href="./#ai">AI 경험</a><a href="./#reports">전체 자료</a><a href="./#docs">치트시트</a><a href="./#about">교육·연락</a></nav></div></header><main id="main">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="강문식의 보안 포트폴리오. AI 버그바운티 오케스트레이터 HAUNT의 여섯 가지 화면 구성, 웹·모바일 보안 보고서, AI 도구 활용 기록을 소개합니다."><meta name="theme-color" content="#0f1412"><title>강문식 | 보안 포트폴리오 · HAUNT AI 버그바운티 오케스트레이터</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="styles.css?v=20261215-haunt-4"><script src="common.js?v=20261215-haunt-4" defer></script><script src="app.js?v=20261215-haunt-4" defer></script><link rel="stylesheet" href="assets/haunt/preview.css?v=7"><script src="assets/haunt/preview.js?v=7" defer></script></head><body id="home"><a class="skip-link" href="#main">본문으로 이동</a><header class="site-header"><div class="page-shell header-inner"><a class="brand" href="./"><span class="brand-mark">K</span><span>강문식<small>Security Portfolio</small></span></a><button class="menu-toggle" data-menu-button aria-expanded="false" aria-controls="site-menu" aria-label="메뉴 열기">☰</button><nav id="site-menu" aria-label="주요 메뉴"><a href="./#haunt">HAUNT</a><a href="./#haunt-views">화면 구성</a><a href="./#projects">대표 문서</a><a href="./#ai">AI 경험</a><a href="./#reports">전체 자료</a><a href="./#docs">치트시트</a><a href="./#about">교육·연락</a></nav></div></header><main id="main">
 <section class="intro" id="haunt" aria-labelledby="intro-title">
  <div class="page-shell intro-layout">
   <div class="project-lead">
@@ -84,45 +84,43 @@
   <div class="demo-body">
    <section data-view="overview" aria-label="버그바운티 실행 요약">
     <div class="run-heading">
-     <h3>AI 버그바운티 오케스트레이터</h3>
-     <span>예시 실행 #08</span>
+     <h3>AI 버그바운티 오케스트레이터 <small>실행 #08 · 30배속</small></h3>
+     <div class="replay-tools"></div>
     </div>
     <div class="demo-stats">
-     <button data-page="checks"><b data-left>02</b>검토 대기</button>
-     <button data-page="progress"><b>03</b>발견 항목</button>
-     <button data-page="summary"><b data-done>01</b>검토 완료</button>
+     <button data-page="checks"><b data-left>00</b>검토 대기</button>
+     <button data-page="progress"><b data-found aria-live="polite">00</b>발견 항목</button>
+     <button data-page="summary"><b data-done>00</b>검토 완료</button>
     </div>
     <div class="demo-grid">
      <button class="demo-panel" data-page="checks">
       <strong>FINDINGS <i>심각도별 검토 ↗</i></strong>
-      <span><b class="level high">HIGH</b> F-01 <i data-status="F-01">검토 대기</i></span>
-      <span><b class="level medium">MEDIUM</b> F-02 <i data-status="F-02">검토 대기</i></span>
-      <span><b class="level low">LOW</b> F-03 <i data-status="F-03">검토 완료</i></span>
+      <span id="overview-empty">아직 발견된 항목이 없습니다.</span>
      </button>
      <button class="demo-panel" data-page="agents">
       <strong>AI AGENT <i>활동 기록 ↗</i></strong>
       <span><b>에이전트</b><i>Decepticon</i></span>
-      <span><b>실행 상태</b><i>● 완료</i></span>
-      <span><b>최근 기록</b><i>발견 항목 3건</i></span>
+      <span><b>실행 상태</b><span class="replay-track" role="progressbar" aria-label="Decepticon 진행률"><i></i></span><i data-session></i><span data-percent></span></span>
+      <span class="latest-entry"><b>최근 기록</b><i id="agent-latest"></i></span>
      </button>
      <button class="demo-panel" data-page="progress">
       <strong>PIPELINE <i>실행 기록 ↗</i></strong>
-      <span><b>단계</b><meter value="11" max="11" aria-label="전체 단계 완료"></meter>11 / 11</span>
+      <span><b>단계</b><span class="replay-track stage-strip" role="progressbar" aria-label="Pipeline 진행률"><i></i><i></i><i></i></span><span data-run-stage></span></span>
       <span><b>대상</b><i>대상 01</i></span>
-      <span><b>경과 시간</b><i>00:18:24</i></span>
+      <span><b>경과 시간</b><i data-elapsed></i></span>
      </button>
      <button class="demo-panel" data-page="summary">
       <strong>REPORT <i>보고서 미리보기 ↗</i></strong>
-      <span><b>검토 진행</b><meter data-reviewed value="1" max="3" aria-label="검토한 항목"></meter><span data-fraction>1 / 3</span></span>
-      <span><b>검토 대기</b><i data-pending-list>F-01 · F-02</i></span>
-      <span><b>검토 완료</b><i data-done-list>F-03</i></span>
+      <span><b>검토 진행</b><meter data-reviewed value="0" max="1" aria-label="발견 항목 검토율"></meter><span data-fraction>0 / 0</span></span>
+      <span><b>검토 대기</b><i data-pending-list>없음</i></span>
+      <span><b>검토 완료</b><i data-done-list>없음</i></span>
      </button>
     </div>
    </section>
    <section data-view="progress" class="record" aria-label="파이프라인 실행 기록" hidden>
     <div class="run-heading"><h3>Pipeline <small>실행 #08 · 30배속</small></h3><div class="replay-tools"></div></div>
     <dl class="readouts">
-     <div><dt>현재 단계</dt><dd id="run-stage"></dd></div>
+     <div><dt>현재 단계</dt><dd id="run-stage" data-run-stage></dd></div>
      <div><dt>진행률</dt><dd data-percent></dd></div>
      <div><dt>경과 시간</dt><dd data-elapsed></dd></div>
      <div><dt>발견 항목</dt><dd id="run-count"></dd></div>
@@ -152,7 +150,7 @@
     </div>
    </section>
    <section data-view="checks" class="record" aria-label="발견 항목 검토" hidden>
-    <div class="run-heading"><h3>Findings <small>실행 #08 · 대상 01</small></h3><span>검토 대기 <b data-left>02</b>건</span></div>
+    <div class="run-heading"><h3>Findings <small>실행 #08 · 최종 결과</small></h3><span>검토 대기 <b data-final-left>02</b>건</span></div>
     <div class="record-tools">
      <div class="record-switch" role="group" aria-label="심각도별 보기" id="severity-options"></div>
      <select aria-label="검토 상태 필터" id="review-filter">
@@ -204,7 +202,7 @@
     <div class="record-actions"><small>대상 01 · 최근 실행 #08</small><button class="record-action" data-page="progress">실행 기록 보기 →</button></div>
    </section>
    <section data-view="summary" class="record" aria-label="보고서 미리보기" hidden>
-    <div class="run-heading"><h3>Report <small>실행 #08 · 대상 01</small></h3><span>식별 정보 제외</span></div>
+    <div class="run-heading"><h3>Report <small>실행 #08 · 최종 결과</small></h3><span>식별 정보 제외</span></div>
     <div class="record-pair report-pair">
      <div class="record-card">
       <h4>QUALITY CHECK</h4>
@@ -262,7 +260,7 @@
        <div><dt>에이전트</dt><dd>Decepticon</dd></div>
        <div><dt>상태</dt><dd class="done" data-session></dd></div>
        <div><dt>경과 시간</dt><dd data-elapsed></dd></div>
-       <div><dt>최종 결과 검토</dt><dd data-fraction></dd></div>
+       <div><dt>최종 결과 검토</dt><dd data-final-fraction></dd></div>
       </dl>
       <div data-entries="history" hidden>
        <table class="record-table"><thead><tr><th>실행</th><th>시작</th><th>상태</th><th>건수</th></tr></thead>
@@ -281,7 +279,7 @@
     </div>
    </section>
   </div>
-  <footer class="preview-foot"><span>가상 데이터 · 닫으면 초기화</span><a href="assets/haunt/dashboard-wide.png?v=4" target="_blank" rel="noopener">예시 크게 보기 ↗</a><button type="button" id="expand-record" aria-pressed="false" hidden>크게 보기 ⤢</button></footer>
+  <footer class="preview-foot"><span>가상 데이터 · 닫으면 초기화</span><a href="assets/haunt/dashboard-wide.png?v=4" target="_blank" rel="noopener">완료 예시 ↗</a><button type="button" id="expand-record" aria-pressed="false">크게 보기 ⤢</button></footer>
  </dialog>
 </section>
 <section id="haunt-views" class="section section-muted" aria-labelledby="views-title">
