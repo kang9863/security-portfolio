@@ -246,6 +246,15 @@ button.demo-panel:hover,.demo-stats button:hover {border-color:var(--accent);bac
 .record .run-heading {margin:0;min-height:32px}
 .record .run-heading h3 {font:750 1.22em/1.4 ui-monospace,monospace}
 .record .run-heading>span {font-size:.86em}
+.record-progress {
+ display:flex;align-items:center;gap:10px;flex:1;min-width:260px;
+ margin-inline:clamp(6px,2cqw,28px);white-space:nowrap;
+}
+.record-progress .replay-track {flex:1}
+.record-progress span {display:inline}
+.record-progress :is([data-run-stage],[data-elapsed]) {color:var(--subtle)}
+.record-progress [data-percent] {min-width:4ch;text-align:right}
+.record-card [data-left] {color:var(--gold)}
 .record dl,.record dd,.record p {margin:0}
 .record button,.record select {
  background:transparent;color:inherit;border:0;border-radius:5px;font:inherit;
@@ -403,7 +412,7 @@ button.demo-panel:hover,.demo-stats button:hover {border-color:var(--accent);bac
  scrollbar-color:#42636c transparent;scrollbar-width:thin;overscroll-behavior:contain;
 }
 .replay-feed::after {content:"";display:block;height:var(--tail,0px)}
-#phase-counts .empty {color:var(--subtle);background:#132127}
+#phase-counts .empty,#severity-counts .empty {color:var(--subtle);background:#132127}
 .replay-feed:focus-visible {outline:1px solid var(--accent);outline-offset:2px}
 #pipeline-log {height:clamp(172px,23dvh,198px)}
 .transcript p,.event-log {background:#070f13;padding:11px 12px;color:var(--ink);border-radius:6px}
@@ -426,6 +435,7 @@ button.demo-panel:hover,.demo-stats button:hover {border-color:var(--accent);bac
  .playing .replay-track:not([aria-valuenow="0"]) i::before {transition:transform .2s linear}
  .playing .play-state::before {animation:haunt-signal 2s ease-out infinite}
  .playing .replay-feed p:last-child {animation:haunt-arrive .22s ease-out}
+ .playing .record-table tbody tr[data-id] {animation:haunt-arrive .24s ease-out}
 }
 @keyframes haunt-signal {
  0%,100% {box-shadow:0 0 0 0 transparent}
@@ -446,6 +456,8 @@ button.demo-panel:hover,.demo-stats button:hover {border-color:var(--accent);bac
  .record-table :is(th,td) {padding-inline:6px}
 }
 @container (max-width: 820px) {
+ .record-progress {order:1;flex-basis:100%;margin:4px 0 0;min-width:0}
+ .report-pair .record-card:last-child {order:-1}
  .replay-feed {height:244px}
  #pipeline-log {height:165px}
  .record-pair {grid-template-columns:1fr;flex:none}

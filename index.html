@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="강문식의 보안 포트폴리오. AI 버그바운티 오케스트레이터 HAUNT의 여섯 가지 화면 구성, 웹·모바일 보안 보고서, AI 도구 활용 기록을 소개합니다."><meta name="theme-color" content="#0f1412"><title>강문식 | 보안 포트폴리오 · HAUNT AI 버그바운티 오케스트레이터</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="styles.css?v=20261215-haunt-4"><script src="common.js?v=20261215-haunt-4" defer></script><script src="app.js?v=20261215-haunt-4" defer></script><link rel="stylesheet" href="assets/haunt/preview.css?v=7"><script src="assets/haunt/preview.js?v=7" defer></script></head><body id="home"><a class="skip-link" href="#main">본문으로 이동</a><header class="site-header"><div class="page-shell header-inner"><a class="brand" href="./"><span class="brand-mark">K</span><span>강문식<small>Security Portfolio</small></span></a><button class="menu-toggle" data-menu-button aria-expanded="false" aria-controls="site-menu" aria-label="메뉴 열기">☰</button><nav id="site-menu" aria-label="주요 메뉴"><a href="./#haunt">HAUNT</a><a href="./#haunt-views">화면 구성</a><a href="./#projects">대표 문서</a><a href="./#ai">AI 경험</a><a href="./#reports">전체 자료</a><a href="./#docs">치트시트</a><a href="./#about">교육·연락</a></nav></div></header><main id="main">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="강문식의 보안 포트폴리오. AI 버그바운티 오케스트레이터 HAUNT의 여섯 가지 화면 구성, 웹·모바일 보안 보고서, AI 도구 활용 기록을 소개합니다."><meta name="theme-color" content="#0f1412"><title>강문식 | 보안 포트폴리오 · HAUNT AI 버그바운티 오케스트레이터</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="styles.css?v=20261215-haunt-4"><script src="common.js?v=20261215-haunt-4" defer></script><script src="app.js?v=20261215-haunt-4" defer></script><link rel="stylesheet" href="assets/haunt/preview.css?v=8"><script src="assets/haunt/preview.js?v=8" defer></script></head><body id="home"><a class="skip-link" href="#main">본문으로 이동</a><header class="site-header"><div class="page-shell header-inner"><a class="brand" href="./"><span class="brand-mark">K</span><span>강문식<small>Security Portfolio</small></span></a><button class="menu-toggle" data-menu-button aria-expanded="false" aria-controls="site-menu" aria-label="메뉴 열기">☰</button><nav id="site-menu" aria-label="주요 메뉴"><a href="./#haunt">HAUNT</a><a href="./#haunt-views">화면 구성</a><a href="./#projects">대표 문서</a><a href="./#ai">AI 경험</a><a href="./#reports">전체 자료</a><a href="./#docs">치트시트</a><a href="./#about">교육·연락</a></nav></div></header><main id="main">
 <section class="intro" id="haunt" aria-labelledby="intro-title">
  <div class="page-shell intro-layout">
   <div class="project-lead">
@@ -150,7 +150,14 @@
     </div>
    </section>
    <section data-view="checks" class="record" aria-label="발견 항목 검토" hidden>
-    <div class="run-heading"><h3>Findings <small>실행 #08 · 최종 결과</small></h3><span>검토 대기 <b data-final-left>02</b>건</span></div>
+    <div class="run-heading">
+     <h3>Findings <small>예시 #08 · 30배속</small></h3>
+     <div class="record-progress">
+      <span data-run-stage></span><div class="replay-track" role="progressbar" aria-label="예시 재생 진행률"><i></i></div>
+      <span data-percent></span><span data-elapsed></span>
+     </div>
+     <div class="replay-tools"></div>
+    </div>
     <div class="record-tools">
      <div class="record-switch" role="group" aria-label="심각도별 보기" id="severity-options"></div>
      <select aria-label="검토 상태 필터" id="review-filter">
@@ -158,11 +165,12 @@
      </select>
     </div>
     <div class="record-card">
-     <h4>FINDINGS <small id="match-count" role="status"></small></h4>
+     <h4>FINDINGS <small><span id="match-count" role="status"></span> · 검토 대기 <b data-left>00</b>건</small></h4>
      <table class="record-table findings-table">
       <thead><tr><th>검토</th><th>심각도</th><th>항목</th><th class="optional">발견자</th><th>상태</th></tr></thead>
       <tbody id="review-rows"></tbody>
      </table>
+     <p class="no-records" id="awaiting-findings">예시 로그에 발견 항목이 나오면 여기에 표시됩니다.</p>
      <div class="no-records" id="no-results" hidden>필터에 맞는 항목이 없습니다. <button class="record-action" id="clear-filters">필터 초기화</button></div>
     </div>
     <div class="record-card" id="selected-record">
@@ -202,13 +210,20 @@
     <div class="record-actions"><small>대상 01 · 최근 실행 #08</small><button class="record-action" data-page="progress">실행 기록 보기 →</button></div>
    </section>
    <section data-view="summary" class="record" aria-label="보고서 미리보기" hidden>
-    <div class="run-heading"><h3>Report <small>실행 #08 · 최종 결과</small></h3><span>식별 정보 제외</span></div>
+    <div class="run-heading">
+     <h3>Report <small>예시 #08 · 30배속</small></h3>
+     <div class="record-progress">
+      <span data-run-stage></span><div class="replay-track" role="progressbar" aria-label="예시 재생 진행률"><i></i></div>
+      <span data-percent></span><span data-elapsed></span>
+     </div>
+     <div class="replay-tools"></div>
+    </div>
     <div class="record-pair report-pair">
      <div class="record-card">
       <h4>QUALITY CHECK</h4>
-      <div class="quality-block"><span>항목 검토율</span><strong id="review-rate"></strong><meter data-report-meter max="3" value="1" aria-label="보고서 검토 수"></meter></div>
+      <div class="quality-block"><span>항목 검토율</span><strong id="review-rate"></strong><meter data-report-meter max="1" value="0" aria-label="보고서 검토 수"></meter></div>
       <dl class="record-fields">
-       <div><dt>심각도 표기</dt><dd class="done">3 / 3</dd></div>
+       <div><dt>심각도 표기</dt><dd class="done" id="classified-count"></dd></div>
        <div><dt>식별 정보</dt><dd class="done">가림</dd></div>
        <div><dt>검토 대기</dt><dd id="quality-pending"></dd></div>
       </dl>
@@ -219,10 +234,10 @@
       <button class="record-action" data-page="checks">검토 상태 변경 →</button>
      </div>
      <div class="record-card">
-      <h4>PREVIEW <small>보고서 예시</small></h4>
+      <h4>PREVIEW <small id="report-phase"></small></h4>
       <div class="report-heading">
        <h5>버그바운티 결과 보고서</h5>
-       <p>대상 01 · Decepticon · <span>11:20:00 – 11:38:24</span></p>
+       <p>대상 01 · Decepticon · <span>11:20:00 – <time id="report-time"></time></span></p>
       </div>
       <div class="record-switch" role="group" aria-label="보고서 표시">
        <button data-report-view="all" aria-pressed="true">전체 항목</button>
@@ -232,7 +247,7 @@
        <thead><tr><th>심각도</th><th>항목</th><th>검토 상태</th></tr></thead>
        <tbody id="report-rows"></tbody>
       </table>
-      <p class="no-records" id="empty-report" hidden>검토가 완료된 항목이 없습니다.</p>
+      <p class="no-records" id="empty-report"></p>
       <p data-report-count aria-live="polite"></p>
      </div>
     </div>
@@ -260,7 +275,7 @@
        <div><dt>에이전트</dt><dd>Decepticon</dd></div>
        <div><dt>상태</dt><dd class="done" data-session></dd></div>
        <div><dt>경과 시간</dt><dd data-elapsed></dd></div>
-       <div><dt>최종 결과 검토</dt><dd data-final-fraction></dd></div>
+       <div><dt>검토 진행</dt><dd data-fraction></dd></div>
       </dl>
       <div data-entries="history" hidden>
        <table class="record-table"><thead><tr><th>실행</th><th>시작</th><th>상태</th><th>건수</th></tr></thead>
@@ -271,10 +286,11 @@
       <p data-entries="plugins" class="no-records" hidden>이 예시에는 플러그인 기록이 없습니다.</p>
      </div>
      <div class="record-card">
-      <h4>FINDINGS <small>최종 결과 · 3건</small></h4>
+      <h4>FINDINGS <small id="agent-count"></small></h4>
       <table class="record-table"><thead><tr><th>심각도</th><th>항목</th><th>상태</th></tr></thead><tbody id="agent-rows"></tbody></table>
+      <p class="no-records" id="agent-empty">아직 발견된 항목이 없습니다.</p>
       <div data-finding-detail></div>
-      <button class="record-action" data-page="checks">선택한 항목 검토 →</button>
+      <button class="record-action" id="agent-review" data-page="checks">선택한 항목 검토 →</button>
      </div>
     </div>
    </section>

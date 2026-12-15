@@ -34,7 +34,7 @@
   syncReplay();
   scrollToLatest();
  }
- // One fictional record set drives the three views. No target data is loaded.
+ // One fictional record set drives all replay views. No target data is loaded.
  const findings = [
   {id:'F-01', level:'HIGH', title:'프로필 공개 범위'},
   {id:'F-02', level:'MEDIUM', title:'계정 표시 이름'},
@@ -45,7 +45,7 @@
  const filter = find('#review-filter');
  const expand = find('#expand-record');
  const discovered = new Set();
- let selected = findings[0].id;
+ let selected;
  let severity = 'ALL';
  let reportMode = 'all';
 
@@ -94,41 +94,26 @@
    }
   }
   for (const level of ['ALL','CRITICAL','HIGH','MEDIUM','LOW','INFO']) {
-   const n = findings.filter(item=>level==='ALL'||item.level===level).length;
-   const button = append(find('#severity-options'),'button',(level==='ALL'?'전체':level)+' '+n);
+   const button = append(find('#severity-options'),'button');
    button.dataset.severity = level;
-   if (level !== 'ALL' && n) {
+   if (findings.some(item=>item.level===level)) {
     for (const counts of dialog.querySelectorAll('#phase-counts, #severity-counts')) {
-     const chip = append(counts,'b',level+' '+n,'level '+level.toLowerCase());
+     const chip = append(counts,'b',undefined,'level '+level.toLowerCase());
      chip.dataset.level = level;
     }
    }
   }
  }
- function updateRows() {
-  const waiting = [], done = [];
-  const visible = [];
-  for (const item of findings) {
-   const state = item.box.checked ? 'done' : 'waiting';
-   (item.box.checked ? done : waiting).push(item.id);
-   if ((severity === 'ALL'||item.level === severity) && (filter.value === 'all'||filter.value === state)) {
-    visible.push(item.id);
-   }
-  }
-  if (visible.length && !visible.includes(selected)) selected = visible[0];
-  for (const row of dialog.querySelectorAll('.record-table tr[data-id]')) {
-   const id = row.dataset.id;
-   if (row.parentElement.id === 'report-rows') {
-    row.hidden = reportMode === 'done' && !done.includes(id);
+ function updateDetails(item) {
+  for (const detail of dialog.querySelectorAll('[data-finding-detail]')) {
+   detail.hidden = !item;
+   if (detail.dataset.id === item?.id) continue;
+   detail.replaceChildren();
+   if (!item) {
+    delete detail.dataset.id;
     continue;
    }
-   if (row.parentElement.id === 'review-rows') row.hidden = !visible.includes(id);
-   row.classList.toggle('chosen', id === selected);
-   row.querySelector('button').setAttribute('aria-pressed', String(id === selected));
-  }
-  const item = findings.find(record => record.id === selected);
-  for (const detail of dialog.querySelectorAll('[data-finding-detail]')) {
-   detail.replaceChildren();
+   detail.dataset.id = item.id;
    const heading = append(detail,'h5');
    append(heading,'b',item.level,'level '+item.level.toLowerCase());
    append(heading,'span',item.id+' · '+item.title);
@@ -136,47 +121,80 @@
    append(detail,'p','엔드포인트 · 비공개');
    append(detail,'span').dataset.status = item.id;
   }
+ }
+ // Only revealed examples count. A filter affects its own table, not the totals.
+ function updateRows() {
+  const items = findings.filter(item=>discovered.has(item.id));
+  const count = items.length;
+  const waiting = [], done = [], visible = [];
+  const levels = {ALL:count};
+  for (const item of items) {
+   levels[item.level] = (levels[item.level] || 0)+1;
+   const state = item.box.checked ? 'done' : 'waiting';
+   (item.box.checked ? done : waiting).push(item.id);
+   if ((severity==='ALL'||item.level===severity) && (filter.value==='all'||filter.value===state)) {
+    visible.push(item.id);
+   }
+  }
+  if (!discovered.has(selected) || (visible.length && !visible.includes(selected))) {
+   selected = visible[0] ?? items[0]?.id;
+  }
+  for (const item of findings) item.summary.hidden = !discovered.has(item.id);
+  for (const row of dialog.querySelectorAll('.record-table tr[data-id]')) {
+   const id = row.dataset.id;
+   const table = row.parentElement.id;
+   row.hidden = !discovered.has(id) ||
+    (table==='review-rows' && !visible.includes(id)) ||
+    (table==='report-rows' && reportMode==='done' && !done.includes(id));
+   if (table==='report-rows') continue;
+   row.classList.toggle('chosen',id===selected);
+   row.querySelector('button').setAttribute('aria-pressed',String(id===selected));
+  }
+  updateDetails(items.find(item=>item.id===selected));
   for (const status of dialog.querySelectorAll('[data-status]')) {
    const reviewed = done.includes(status.dataset.status);
    status.textContent = reviewed ? '검토 완료' : '검토 대기';
-   status.classList.toggle('complete', reviewed);
+   status.classList.toggle('complete',reviewed);
   }
-  find('#no-results').hidden = visible.length > 0;
+  for (const button of dialog.querySelectorAll('[data-severity]')) {
+   const level = button.dataset.severity;
+   button.textContent = (level==='ALL'?'전체':level)+' '+(levels[level]||0);
+  }
+  for (const chip of dialog.querySelectorAll('[data-level]')) {
+   const level = chip.dataset.level;
+   chip.textContent = level+' '+(levels[level]||0);
+   chip.classList.toggle('empty',!levels[level]);
+  }
+  const filtered = severity!=='ALL' || filter.value!=='all';
+  find('#awaiting-findings').hidden = count>0 || filtered;
+  find('#no-results').hidden = visible.length>0 || (!count && !filtered);
   find('#selected-record').hidden = !visible.length;
-  find('#match-count').textContent = visible.length+' / '+findings.length+'건';
-  const emptyReport = reportMode === 'done' && !done.length;
-  find('#empty-report').hidden = !emptyReport;
-  find('#report-rows').closest('table').hidden = emptyReport;
-  find('#quality-pending').textContent = waiting.length+'건';
-  find('#review-rate').textContent = Math.round(100 * done.length / findings.length)+'%';
-  find('[data-report-meter]').value = done.length;
-  find('[data-report-count]').textContent = '전체 '+findings.length+'건 · 검토 완료 '+done.length+'건 · 대기 '+waiting.length+'건';
-  find('[data-final-left]').textContent = two(waiting.length);
-  find('[data-final-fraction]').textContent = done.length+' / '+findings.length;
-  updateOverview();
-  choose('data-severity',severity);
-  choose('data-report-view',reportMode);
- }
- // The dashboard is a snapshot at the playhead. Review and report keep the
- // full example available even when the replay has not reached a record yet.
- function updateOverview() {
-  const waiting = [], done = [];
-  for (const item of findings) {
-   item.summary.hidden = !discovered.has(item.id);
-   if (!item.summary.hidden) (item.box.checked ? done : waiting).push(item.id);
-  }
-  const count = discovered.size;
-  find('#overview-empty').hidden = count > 0;
+  find('#match-count').textContent = visible.length+' / '+count+'건';
+  find('#agent-count').textContent = count+'건';
+  find('#agent-empty').hidden = count>0;
+  find('#agent-review').hidden = !count;
+  find('#overview-empty').hidden = count>0;
   find('[data-found]').textContent = two(count);
-  find('[data-left]').textContent = two(waiting.length);
   find('[data-done]').textContent = two(done.length);
+  for (const label of dialog.querySelectorAll('[data-left]')) label.textContent = two(waiting.length);
+  for (const label of dialog.querySelectorAll('[data-fraction]')) label.textContent = done.length+' / '+count;
   find('[data-pending-list]').textContent = waiting.join(' · ') || '없음';
   find('[data-done-list]').textContent = done.join(' · ') || '없음';
-  const meter = find('[data-reviewed]');
-  meter.max = Math.max(1,count);
-  meter.value = done.length;
-  meter.setAttribute('aria-valuetext',count ? count+'건 중 '+done.length+'건 검토 완료' : '발견 항목 없음');
-  find('[data-fraction]').textContent = done.length+' / '+count;
+  for (const meter of dialog.querySelectorAll('[data-reviewed],[data-report-meter]')) {
+   meter.max = Math.max(1,count);
+   meter.value = done.length;
+   meter.setAttribute('aria-valuetext',count ? count+'건 중 '+done.length+'건 검토 완료' : '발견 항목 없음');
+  }
+  const emptyReport = !count || (reportMode==='done' && !done.length);
+  find('#empty-report').hidden = !emptyReport;
+  find('#empty-report').textContent = count ? '검토가 완료된 항목이 없습니다.' : '첫 발견 항목부터 보고서에 자동으로 추가됩니다.';
+  find('#report-rows').closest('table').hidden = emptyReport;
+  find('#classified-count').textContent = count+' / '+count;
+  find('#quality-pending').textContent = waiting.length+'건';
+  find('#review-rate').textContent = (count ? Math.round(100*done.length/count) : 0)+'%';
+  find('[data-report-count]').textContent = '전체 '+count+'건 · 검토 완료 '+done.length+'건 · 대기 '+waiting.length+'건';
+  choose('data-severity',severity);
+  choose('data-report-view',reportMode);
  }
  function clearFilters() {
   filter.value = 'all';
@@ -302,9 +320,6 @@
   const item = findings[index];
   if (item) {
    discovered.add(item.id);
-   const chip = find('#phase-counts .'+item.level.toLowerCase());
-   chip.textContent = item.level+' 1';
-   chip.classList.remove('empty');
    message = item.id+' · '+item.level+' · '+item.title;
   }
   find('#agent-latest').textContent = message;
@@ -331,6 +346,7 @@
   const completed = position === total;
   const progress = Math.floor(100*position/total);
   const time = '00:'+elapsed(position);
+  find('#report-time').textContent = clock(position);
   for (const el of dialog.querySelectorAll('[data-elapsed]')) el.textContent = time;
   for (const el of dialog.querySelectorAll('[data-percent]')) el.textContent = progress+'%';
   for (const track of tracks) {
@@ -347,7 +363,7 @@
   if (force || previousCount!==discovered.size) {
    find('#run-count').textContent = two(discovered.size);
    find('#history-count').textContent = discovered.size;
-   updateOverview();
+   updateRows();
   }
   if (!force && current===previous && previousCount===discovered.size && !completed) return;
 
@@ -372,7 +388,7 @@
  function syncReplay() {
   const completed = position===total;
   const playing = dialog.open && !document.hidden &&
-   (page==='overview'||page==='progress'||page==='agents') && !completed && !paused;
+   ['overview','progress','checks','summary','agents'].includes(page) && !completed && !paused;
   if (playing && !timer) {
    startedAt = performance.now()-position*1000/speed;
    timer = setInterval(tick,200);
@@ -381,6 +397,7 @@
    timer = undefined;
   }
   const state = completed?'완료':playing?'실행 중':position?'일시 정지':'준비';
+  find('#report-phase').textContent = completed ? '예시 보고서 · 완료' : position===0&&!playing ? '예시 보고서 · 준비' : '예시 보고서 · 초안';
   dialog.classList.toggle('playing',playing);
   for (const el of dialog.querySelectorAll('.play-state,[data-session]')) el.textContent = state;
   for (const button of dialog.querySelectorAll('.play-toggle')) {
@@ -398,10 +415,6 @@
   for (const feed of feeds) {
    feed.replaceChildren();
    feed.style.removeProperty('--tail');
-  }
-  for (const chip of find('#phase-counts').children) {
-   chip.textContent = chip.dataset.level+' 0';
-   chip.classList.add('empty');
   }
   drawReplay(true);
   syncReplay();
@@ -425,10 +438,8 @@
  }
  function resetViews() {
   for (const item of findings) item.box.checked = item.box.defaultChecked;
-  selected = findings[0].id;
   clearFilters();
   reportMode = 'all';
-  updateRows();
   showLog('transcript');
   resetReplay(!reduced.matches);
  }
