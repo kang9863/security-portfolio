@@ -1,6 +1,95 @@
 {
-  "updated": "2026-10-14",
+  "updated": "2026-12-15",
   "docs": [
+    {
+      "id": "haunt-dashboard",
+      "file": "reports/haunt-dashboard.md",
+      "title": "HAUNT · 55칸에 담은 터미널 대시보드",
+      "summary": "폭이 55칸으로 줄어도 확인할 일과 진행 중인 작업을 읽을 수 있도록 화면을 설계했습니다.",
+      "type": "report",
+      "tags": [
+        "engineering"
+      ],
+      "label": "개인 프로젝트",
+      "note": "",
+      "headings": [
+        "어떤 정보를 먼저 남겼나",
+        "디자인에서 바꾼 세 가지",
+        "제 역할과 AI를 활용한 부분",
+        "세 가지 문제와 검증 범위",
+        "다음에 확인할 것"
+      ],
+      "minutes": 2,
+      "content": "content/haunt-dashboard.html",
+      "keywords": "HAUNT Textual 대시보드 분할 창 terminal TUI TCSS Python 어떤 정보를 먼저 남겼나 디자인에서 바꾼 세 가지 제 역할과 AI를 활용한 부분 세 가지 문제와 검증 범위 다음에 확인할 것",
+      "origin": "개인 개발 기록 · 2026.12"
+    },
+    {
+      "id": "haunt-layout",
+      "file": "reports/haunt-layout.md",
+      "title": "카드 아래 테두리가 한 줄씩 잘린 이유",
+      "summary": "카드와 부모 행의 높이를 비교하고, 같은 데이터로 하단 영역이 45행에서 22행으로 줄어든 과정을 기록했습니다.",
+      "type": "report",
+      "tags": [
+        "engineering",
+        "troubleshooting"
+      ],
+      "label": "트러블슈팅",
+      "note": "",
+      "headings": [
+        "원인과 수정",
+        "같은 데이터로 전후 비교",
+        "창을 좁혔다가 다시 넓히기"
+      ],
+      "minutes": 1,
+      "content": "content/haunt-layout.html",
+      "keywords": "HAUNT Textual 레이아웃 잘림 layout resize 원인과 수정 같은 데이터로 전후 비교 창을 좁혔다가 다시 넓히기",
+      "origin": "개인 개발 기록 · 2026.12"
+    },
+    {
+      "id": "haunt-scrollbar",
+      "file": "reports/haunt-scrollbar.md",
+      "title": "스크롤바 아래에 남는 가느다란 선",
+      "summary": "손잡이 아래의 선을 없애기 위해 표시 단위를 바꾸고, 세 가지 창 크기에서 드래그와 클릭을 확인했습니다.",
+      "type": "report",
+      "tags": [
+        "engineering",
+        "troubleshooting"
+      ],
+      "label": "트러블슈팅",
+      "note": "",
+      "headings": [
+        "비교한 두 가지 표현",
+        "검증한 동작",
+        "남은 한계"
+      ],
+      "minutes": 1,
+      "content": "content/haunt-scrollbar.html",
+      "keywords": "HAUNT Textual 스크롤바 scrollbar drag 비교한 두 가지 표현 검증한 동작 남은 한계",
+      "origin": "개인 개발 기록 · 2026.12"
+    },
+    {
+      "id": "haunt-tab-input",
+      "file": "reports/haunt-tab-input.md",
+      "title": "상단 탭을 눌렀는데 한 줄 위가 선택됐다",
+      "summary": "클릭 좌표가 달라지는 조건을 별도 터미널에서 재현했습니다. 처음 발생한 창에서는 재확인이 필요합니다.",
+      "type": "report",
+      "tags": [
+        "engineering",
+        "troubleshooting"
+      ],
+      "label": "트러블슈팅",
+      "note": "원래 환경에서의 해결 여부는 아직 확인하지 못했습니다.",
+      "headings": [
+        "같은 클릭을 세 환경에서 비교",
+        "왜 호환 설정을 적용했나",
+        "확인한 사실과 남은 질문"
+      ],
+      "minutes": 1,
+      "content": "content/haunt-tab-input.html",
+      "keywords": "HAUNT Textual Herdr click input 좌표 클릭 탭 같은 클릭을 세 환경에서 비교 왜 호환 설정을 적용했나 확인한 사실과 남은 질문",
+      "origin": "개인 개발 기록 · 2026.12"
+    },
     {
       "id": "juice-shop-team-project",
       "file": "reports/juice-shop-team-project.md",
@@ -273,8 +362,8 @@
     {
       "id": "README",
       "file": "README.md",
-      "title": "강문식 보안 포트폴리오",
-      "summary": "배포 URL: https://kang9863.github.io/security-portfolio/ 여러 회사의 모의해킹·취약점 분석 직무 지원에 사용할 수 있는 보안 학습 포트폴리오입니다. 웹 취약점 보고서…",
+      "title": "강문식 · 보안 포트폴리오",
+      "summary": "HAUNT 개발기와 트러블슈팅, 웹·모바일 보안 보고서, AI 도구 활용 기록을 한곳에 모았습니다.",
       "type": "guide",
       "tags": [
         "meta"
@@ -282,18 +371,17 @@
       "label": "안내 문서",
       "note": "",
       "headings": [
-        "구성",
-        "대표 검토 순서",
+        "개인 프로젝트 · HAUNT",
+        "트러블슈팅",
+        "학습과 개발 기록",
         "보고서 목록",
         "치트시트",
-        "완료된 작업",
-        "남은 보완 후보",
-        "GitHub 정보",
-        "최근 AI 구성과 팀 프로젝트"
+        "AI 도구와 프로젝트 기록",
+        "구성"
       ],
-      "minutes": 9,
+      "minutes": 5,
       "content": "content/README.html",
-      "keywords": " 구성 대표 검토 순서 보고서 목록 치트시트 완료된 작업 남은 보완 후보 GitHub 정보 최근 AI 구성과 팀 프로젝트",
+      "keywords": "포트폴리오 개인 프로젝트 · HAUNT 트러블슈팅 학습과 개발 기록 보고서 목록 치트시트 AI 도구와 프로젝트 기록 구성",
       "origin": "기존 공개 문서 보강"
     },
     {
@@ -949,7 +1037,7 @@
       "id": "kisa-training-certificates",
       "file": "reports/kisa-training-certificates.md",
       "title": "KISA 교육 수료 내역",
-      "summary": "이 문서는 포트폴리오에 공개 가능한 범위로 정리한 KISA아카데미 교육 수료 내역입니다. 원본 수료증에는 생년월일과 증서번호가 포함되어 있어 GitHub에는 원본 PDF를 업로드하지 않고, 과정명/기간/시간…",
+      "summary": "2026년에 수료한 KISA아카데미 4개 과정과 252시간의 교육 내역을 정리했습니다.",
       "type": "report",
       "tags": [
         "training"
@@ -957,17 +1045,15 @@
       "label": "학습 보고서",
       "note": "",
       "headings": [
-        "1. 개요",
-        "2. 수료 교육",
-        "3. 포트폴리오와 연결되는 지점",
+        "수료 과정",
+        "교육과 포트폴리오의 연결점",
         "버그헌팅실습훈련 중급/고급",
         "정보보호제품군 실습훈련",
-        "4. 공개 기준",
-        "5. 정리"
+        "공개 범위"
       ],
       "minutes": 2,
       "content": "content/kisa-training-certificates.html",
-      "keywords": "kisa certificate training bug hunting ids ips 1. 개요 2. 수료 교육 3. 포트폴리오와 연결되는 지점 버그헌팅실습훈련 중급/고급 정보보호제품군 실습훈련 4. 공개 기준 5. 정리",
+      "keywords": "kisa certificate training 교육 수료 수료 과정 교육과 포트폴리오의 연결점 버그헌팅실습훈련 중급/고급 정보보호제품군 실습훈련 공개 범위",
       "origin": "기존 공개 문서 보강"
     },
     {

@@ -18,7 +18,7 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape')setDrawer(fa
 document.querySelector('#print-document').addEventListener('click',()=>window.print());
 function renderNav(query=''){
  const normalized=query.trim().toLocaleLowerCase();docNav.replaceChildren();
- const matched=catalog.filter(doc=>!normalized||(doc.title+' '+doc.tags.join(' ')).toLocaleLowerCase().includes(normalized));
+ const matched=catalog.filter(doc=>!normalized||([doc.title,doc.label,doc.keywords,...doc.tags].join(' ')).toLocaleLowerCase().includes(normalized));
  for(const doc of matched){const link=element('a','doc-nav-link',doc.title);link.href=documentUrl(doc.file);if(doc.file===file)link.setAttribute('aria-current','page');const type=element('span','nav-doc-label',doc.label);link.append(type);docNav.append(link);}
  if(!matched.length)docNav.append(element('p','muted-text','검색 결과가 없습니다.'));
 }
@@ -41,9 +41,10 @@ function decorate(){
 }
 async function load(){
  try{
-  const c=await fetch('catalog.json?v=20261014-library-3');if(!c.ok)throw Error();catalog=(await c.json()).docs;
+  const c=await fetch('catalog.json?v=20261215-haunt-1');if(!c.ok)throw Error();catalog=(await c.json()).docs;
+  document.querySelector('#library-size').textContent=catalog.length;
   currentDoc=catalog.find(doc=>doc.file===file);if(!currentDoc)throw Error();renderNav();
-  const response=await fetch(currentDoc.content+'?v=20261014-library-3');if(!response.ok)throw Error();
+  const response=await fetch(currentDoc.content+'?v=20261215-haunt-1');if(!response.ok)throw Error();
   // Only pre-rendered, build-sanitized content from the fixed catalog can be inserted.
   docContent.innerHTML=await response.text();
   document.title=currentDoc.title+' | 강문식';
@@ -51,7 +52,7 @@ async function load(){
   document.querySelector('#reader-time').textContent='약 '+currentDoc.minutes+'분 읽기';
   document.querySelector('#reader-origin').textContent=currentDoc.origin;
   const note=document.querySelector('#reader-note');note.hidden=!currentDoc.note;note.textContent=currentDoc.note;
-  const raw=document.querySelector('#markdown-source');raw.href=currentDoc.file+'?v=20261014-library-3';
+  const raw=document.querySelector('#markdown-source');raw.href=currentDoc.file+'?v=20261215-haunt-1';
   document.querySelector('#current-document-title').textContent=currentDoc.title;
   buildToc();decorate();
   const related=catalog.filter(doc=>doc.type===currentDoc.type&&doc.tags.some(tag=>currentDoc.tags.includes(tag)));

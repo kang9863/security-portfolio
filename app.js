@@ -8,7 +8,7 @@ const next=document.querySelector('#page-next');
 const empty=document.querySelector('#report-empty');
 const filters=Array.from(document.querySelectorAll('[data-category-filter]'));
 const types=Array.from(document.querySelectorAll('[data-type-filter]'));
-const allowed=['all','web','mobile','ad','pwn','reverse','detection','ai','training','meta'];
+const allowed=filters.map(button=>button.dataset.categoryFilter);
 const params=new URLSearchParams(location.search);
 let category=allowed.includes(params.get('category'))?params.get('category'):'all';
 let type=['all','report','cheatsheet','guide'].includes(params.get('type'))?params.get('type'):'all';
@@ -33,3 +33,17 @@ search.addEventListener('input',()=>update(true));
 document.querySelector('#reset-filters').addEventListener('click',()=>{category='all';type='all';search.value='';update(true,true);});
 previous.addEventListener('click',()=>{page--;update();});next.addEventListener('click',()=>{page++;update();});
 update();
+
+// Use the stacked example first on phones. A manual choice survives resizing.
+const previews = Array.from(document.querySelectorAll('[data-preview]'));
+function selectPreview(name) {
+ for (const button of previews) {
+  const selected = button.dataset.preview === name;
+  button.setAttribute('aria-pressed', String(selected));
+  document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+ }
+}
+for (const button of previews) {
+ button.addEventListener('click', () => selectPreview(button.dataset.preview));
+}
+if (matchMedia('(max-width: 600px)').matches) selectPreview('split');

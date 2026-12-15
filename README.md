@@ -1,42 +1,39 @@
-# 강문식 보안 포트폴리오
+# 강문식 · 보안 포트폴리오
 
-배포 URL: https://kang9863.github.io/security-portfolio/
+[포트폴리오 보기](https://kang9863.github.io/security-portfolio/) · [전체 자료 검색](https://kang9863.github.io/security-portfolio/#reports) · [공개 기준](SECURITY.md)
 
-여러 회사의 모의해킹·취약점 분석 직무 지원에 사용할 수 있는 보안 학습 포트폴리오입니다. 웹 취약점 보고서와 모바일 분석을 중심에 두고, AD, 시스템 해킹, 리버싱, 탐지, AI/MCP 워크플로우를 보조 역량으로 정리했습니다.
+웹과 모바일 보안을 공부하며 관찰한 현상과 그 원인을 구분해 기록합니다. 직접 쓰는 도구도 만듭니다. 최근에는 터미널 창을 나눠 써도 중요한 숫자가 보이도록 HAUNT의 화면을 다듬었습니다.
 
-이 포트폴리오는 실제 서비스 공격 자료가 아니라, 허가된 CTF/실습 환경과 개인 학습 노트를 공개 가능한 보고서 형식으로 다시 정리한 결과물입니다. 비밀번호, 해시, 토큰, flag, 실제 서비스 식별자는 공개하지 않습니다.
+이 저장소에는 보고서와 개발 기록 36편, 치트시트 7편, 안내 문서 2편이 있습니다. 아래에서 관심 있는 주제부터 읽을 수 있습니다.
 
----
+## 개인 프로젝트 · HAUNT
 
-## 구성
+**터미널 폭이 55칸이라면 어떤 정보를 남겨야 할까요?** 확인이 필요한 항목과 진행 중인 작업을 맨 위에 놓고, 남은 공간에 따라 패널 배치와 숫자 크기를 바꿨습니다.
 
-| 경로 | 설명 |
-| --- | --- |
-| `index.html` | 포트폴리오 메인 페이지 |
-| `viewer.html` | Markdown 문서 뷰어 |
-| `catalog.json` | 전체 문서 제목·분류·검색 메타데이터 |
-| `content/` | 본문 HTML 문서와 목차 뷰어 입력 |
-| `reports/` | 보고서와 라이트업 |
-| `cheatsheets/` | 실습 중 사용한 명령어와 체크리스트 |
-| `assets/` | 보고서 캡처 이미지 |
-| `SECURITY.md` | 실습 범위와 윤리 기준 |
+[HAUNT 개발기 읽기](reports/haunt-dashboard.md) · [넓은 창과 분할 창 비교](https://kang9863.github.io/security-portfolio/#haunt)
 
----
+[![예시 데이터로 렌더링한 HAUNT의 120열 화면](assets/haunt/dashboard-wide.png)](reports/haunt-dashboard.md)
 
-## 대표 검토 순서
+저는 불편한 지점을 찾고 화면에 남길 정보와 배치를 결정했습니다. Python·Textual 표시 코드와 TCSS 수정, 화면 크기별 테스트에 Codex를 활용했습니다. 공개 화면에는 가상 데이터만 사용했습니다.
 
-| 순서 | 문서 | 보여주는 역량 |
+## 트러블슈팅
+
+| 문제 | 확인한 내용 | 상태 |
 | --- | --- | --- |
-| 1 | [SQL Injection 보고서](reports/sql-injection-report-sample.md) | 입력값, SQL 문맥, 수동 검증, 대응 방안 |
-| 2 | [XSS 보고서](reports/xss-report-sample.md) | Reflected/Stored/DOM XSS 문맥 분석 |
-| 3 | [모바일 앱 보안 분석](reports/mobile-hacking-writeup.md) | jadx-gui, Frida, 루팅 탐지 우회, secret 분석 |
-| 4 | [THM The Cod Caper](reports/thm-cod-caper-writeup.md) | SQLi, SSH key, BOF로 이어지는 체인형 풀이 |
-| 5 | [HTB Search](reports/htb-search-writeup.md) | Kerberoast, Password Spray, PFX/PSWA, gMSA |
-| 6 | [HTB Forest](reports/htb-forest-writeup.md) | Anonymous LDAP, AS-REP, WriteDACL, DCSync |
-| 7 | [리버싱 Solver 정리](reports/reversing-solver-writeup.md) | IDA 분석과 Python solver 재구현 |
-| 8 | [B트랙 학습 맵](reports/b-track-learning-map.md) | 노말틱, 레드라쿤, THM, HTB, PortSwigger 학습 연결 |
+| [카드 아래 테두리가 잘림](reports/haunt-layout.md) | 6행짜리 영역에 7행 카드가 있었습니다. 높이와 여백을 정리해 예시 화면 하단을 45행에서 22행으로 줄였습니다. | 렌더링 확인 |
+| [스크롤바 끝에 가는 선이 남음](reports/haunt-scrollbar.md) | 손잡이를 한 칸 단위로 그리고 가로·세로 드래그와 트랙 클릭을 확인했습니다. | 표시·입력 확인 |
+| [상단 탭을 눌러도 전환되지 않음](reports/haunt-tab-input.md) | 별도 환경에서 좌표 단위가 다르면 클릭이 한 줄 위에 도달하는 현상을 재현했습니다. | 원래 환경 재확인 필요 |
 
----
+## 학습과 개발 기록
+
+| 주제 | 어디서 읽을 수 있나 |
+| --- | --- |
+| 웹·모바일 보안 | [웹 보고서 예시](reports/sql-injection-report-sample.md) · [모바일 분석 기록](reports/mobile-hacking-writeup.md) |
+| AI 도구 활용 | [실행 상태와 근거 관리](reports/ai-execution-evidence.md) · [역할 분담과 검토 흐름](reports/ai-role-orchestration-design.md) |
+| Python 실행 환경 | [공통 실행 설정](reports/qwen-python-runtime.md) |
+| 교육 | [KISA아카데미 4개 과정 · 252시간](reports/kisa-training-certificates.md) |
+
+교육·CTF 실습과 개인 개발 기록은 공개 가능한 범위로 한정했습니다. 실제 서비스 식별자, 인증 정보와 원본 수료증은 올리지 않습니다.
 
 ## 보고서 목록
 
@@ -83,46 +80,7 @@
 
 ---
 
-## 완료된 작업
-
-- [x] GitHub Pages 배포
-- [x] Markdown 뷰어 구현
-- [x] 보고서 검색/태그 필터/9개 단위 페이지 전환
-- [x] 모바일 레이아웃 정리
-- [x] 뷰어 목차 접기/펼치기
-- [x] SQLi, XSS, 로그인 로직, 모바일 보고서 작성
-- [x] THM Blue, Forest, Search 보강
-- [x] THM The Cod Caper, THM ICE, THM Linux 복습 문서화
-- [x] BOF01, BOF11, Reversing Solver 정리
-- [x] Nessus/IDS, Windows LPE, AI/MCP 워크플로우 정리
-- [x] KISA아카데미 수료 내역 정리
-- [x] 깨진 한글 문서 복구
-
----
-
-## 남은 보완 후보
-
-| 후보 | 현재 기준 |
-| --- | --- |
-| HTB Cap | 전용 풀이 노트나 캡처 확보 후 작성 |
-| HTB Meow | 전용 풀이 노트나 캡처 확보 후 작성 |
-| HTB Expressway | 전용 풀이 노트나 캡처 확보 후 작성 |
-| 모바일 캡처 추가 | secret/log 마스킹 가능한 이미지 확보 후 반영 |
-| 탐지 룰 실습 강화 | pcap 기반 alert 결과가 있으면 Nessus/IDS 문서 보강 |
-
-근거가 부족한 문서는 이름만 보고 억지로 작성하지 않고, 실제 풀이 기록이 확인될 때 추가합니다.
-
----
-
-## GitHub 정보
-
-- Repo: https://github.com/kang9863/security-portfolio
-- Pages: https://kang9863.github.io/security-portfolio/
-- Branch: `main`
-
-## 최근 AI 구성과 팀 프로젝트
-
-기존 공개 문서 34개에 AI와 팀 프로젝트 기록 7개를 추가했다. 현재 전체는 보고서·학습 기록 32개, 치트시트 7개, 안내 문서 2개로 총 41개다. 문서 수는 독립 프로젝트나 취약점 발견 수를 의미하지 않는다.
+## AI 도구와 프로젝트 기록
 
 - [OWASP Juice Shop 팀 프로젝트와 AI 도구 활용](reports/juice-shop-team-project.md)
 - [Multi LLM MCP 분석 워크벤치 구성](reports/multi-llm-mcp-workbench.md)
@@ -131,3 +89,16 @@
 - [AI 도구의 실행 상태와 증거 관리](reports/ai-execution-evidence.md)
 - [AI 역할 분담과 검토 흐름 설계](reports/ai-role-orchestration-design.md)
 - [AI 퀀트 오케스트레이터 구조 설계](reports/ai-quant-orchestrator-design.md)
+
+## 구성
+
+| 경로 | 설명 |
+| --- | --- |
+| `index.html` | 포트폴리오 메인 페이지 |
+| `viewer.html` | Markdown 문서 뷰어 |
+| `catalog.json` | 전체 문서 제목·분류·검색 메타데이터 |
+| `content/` | 본문 HTML 문서와 목차 뷰어 입력 |
+| `reports/` | 보고서·개발기·문제 해결 기록 |
+| `cheatsheets/` | 실습 중 사용한 명령어와 체크리스트 |
+| `assets/` | 보고서 이미지와 예시 화면 |
+| `SECURITY.md` | 실습 범위와 윤리 기준 |
