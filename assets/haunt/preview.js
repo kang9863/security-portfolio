@@ -33,6 +33,9 @@
   expand.hidden = overview;
   if (overview) setExpanded(false);
   body.scrollTop = 0;
+  page = name;
+  syncReplay();
+  scrollToLatest();
  }
  // One fictional record set drives the three views. No target data is loaded.
  const findings = [
@@ -47,8 +50,6 @@
  let selected = findings[0].id;
  let severity = 'ALL';
  let reportMode = 'all';
- let step = 10;
- let stepView = 'times';
 
  function append(parent, tag, text, className) {
   const node = document.createElement(tag);
@@ -91,7 +92,8 @@
    button.dataset.severity = level;
    if (level !== 'ALL' && n) {
     for (const counts of dialog.querySelectorAll('#phase-counts, #severity-counts')) {
-     append(counts,'b',level+' '+n,'level '+level.toLowerCase());
+     const chip = append(counts,'b',level+' '+n,'level '+level.toLowerCase());
+     chip.dataset.level = level;
     }
    }
   }
@@ -157,39 +159,96 @@
   severity = 'ALL';
  }
 
- // Display times for the sample session, 11:20:00–11:38:24.
+ // Replay the fictional 11:20:00–11:38:24 record on a single clock.
  const durations = [65,75,100,90,120,150,135,85,104,90,90];
+ const starts = [0];
+ for (const length of durations) starts.push(starts.at(-1) + length);
+ const total = starts.at(-1);
+ const speed = 30;
  const two = n => String(n).padStart(2,'0');
  const elapsed = seconds => two(Math.floor(seconds/60))+':'+two(seconds%60);
  const clock = seconds => '11:'+elapsed(20*60+seconds);
+ const stageLabel = i => two(i+1)+' / '+durations.length;
+ const feeds = [...dialog.querySelectorAll('.replay-feed')];
+ const tracks = [...dialog.querySelectorAll('.replay-track')];
+ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+ const steps = [];
+ let position = 0, current = 0, nextEntry = 0, count = 0;
+ let timer, startedAt;
+ let paused = false;
+ let page = 'overview';
+ let pinned = null;
+ let stepView = 'log';
+
+ // Messages between stage changes in the recorded demo, in session seconds.
+ const entries = [
+  [0,'SYSTEM','실행 #08 · 세션 시작'],
+  [30,'DECEPTICON','대상 01 · 활동 기록 시작'],
+  [105,'DECEPTICON','프로그램 정보 확인 완료'],
+  [178,'DECEPTICON','대상 01 · 범위 정보 확인 완료'],
+  [210,'SYSTEM','에이전트 기록 동기화'],
+  [288,'FINDINGS','발견 항목 1건 추가',0],
+  [371,'DECEPTICON','F-01 · 항목 요약 작성 완료'],
+  [414,'SYSTEM','진행 기록 저장'],
+  [498,'FINDINGS','발견 항목 1건 추가',1],
+  [550,'DECEPTICON','F-02 · 항목 요약 작성 완료'],
+  [646,'FINDINGS','발견 항목 1건 추가',2],
+  [690,'DECEPTICON','F-03 · 항목 요약 작성 완료'],
+  [775,'FINDINGS','심각도별 분류 완료 · 총 3건'],
+  [857,'DECEPTICON','발견 항목 3건 정리 완료'],
+  [891,'SYSTEM','검토 목록 업데이트'],
+  [969,'REPORT','보고서 미리보기 준비'],
+  [1056,'REPORT','발견 항목 3건 반영 완료'],
+  [total,'SYSTEM','실행 #08 완료 · 발견 항목 3건']
+ ];
+ for (let i=1; i<durations.length; i++) {
+  entries.push([starts[i],'PIPELINE',two(i)+'단계 완료 · '+two(i+1)+'단계 시작']);
+ }
+ entries.sort((a,b)=>a[0]-b[0]);
+
  function buildSteps() {
+  for (const tools of dialog.querySelectorAll('.replay-tools')) {
+   append(tools,'span',undefined,'play-state').setAttribute('role','status');
+   append(tools,'button',undefined,'play-toggle');
+   const restart = append(tools,'button','↺','play-restart');
+   restart.title = '처음부터 다시 재생';
+   restart.setAttribute('aria-label',restart.title);
+  }
   durations.forEach((duration, i) => {
    const button = append(find('#demo-steps'),'button');
    button.dataset.stage = i;
-   button.setAttribute('aria-label',two(i+1)+'단계 · 완료 · '+elapsed(duration));
    append(button,'b',two(i+1));
-   append(button,'span','단계 완료');
-   append(button,'time',elapsed(duration));
-   append(find('#step-timeline'),'i').style.flexGrow = duration;
+   const label = append(button,'span');
+   const time = append(button,'time');
+   const part = append(find('#step-timeline'),'i');
+   part.style.flexGrow = duration;
+   steps.push({button,label,time,part});
   });
  }
  function showStep() {
-  const start = durations.slice(0,step).reduce((a,b)=>a+b,0);
-  const end = start + durations[step];
+  const step = pinned ?? current;
+  const start = starts[step], end = starts[step+1];
+  const playingLog = stepView === 'log' && pinned === null;
   const box = find('#step-record');
-  box.replaceChildren();
-  dialog.querySelectorAll('#step-timeline i').forEach((part,index) => {
-   part.classList.toggle('highlight',index === step);
-  });
+  box.hidden = playingLog;
+  find('#pipeline-log').hidden = !playingLog;
+  find('#follow-step').hidden = pinned === null;
+  steps.forEach(({part},i)=>part.classList.toggle('highlight',i===step));
   choose('data-stage',String(step));
   choose('data-step-view',stepView);
-  find('#detail-number').textContent = two(step+1)+' / 11';
-  append(box,'h5',two(step+1)+'단계 · 완료');
+  find('#detail-number').textContent = stageLabel(step);
+  if (playingLog) return;
+
+  const state = steps[step].label.textContent;
+  box.replaceChildren();
+  append(box,'h5',two(step+1)+'단계 · '+state);
   const rows = stepView === 'log'
-   ? [[clock(start),'단계 시작'],[clock(end),'단계 완료']]
+   ? [[clock(start),position<start?'시작 예정':'단계 시작'],[clock(end),position<end?'종료 예정':'단계 완료']]
    : stepView === 'results'
-    ? [['실행 기록','#08'],['단계 상태','완료'],['전체 실행의 발견 항목','3건']]
-    : [['시작',clock(start)],['종료',clock(end)],['소요 시간',elapsed(end-start)]];
+   ? [['실행 기록','#08'],['단계 상태',state],['현재까지 발견한 항목',count+'건']]
+   : [[position<start?'시작 예정':'시작',clock(start)],
+      [position<end?'종료 예정':'종료',clock(end)],
+      [position<end?'예상 소요 시간':'소요 시간',elapsed(end-start)]];
   const fields = append(box,'dl',undefined,'record-fields');
   for (const [label, value] of rows) {
    const pair = append(fields,'div');
@@ -197,9 +256,138 @@
    append(pair,'dd',value);
   }
  }
+ function revealLatest(feed, animate=false) {
+  const last = feed.lastElementChild;
+  if (!last || !feed.clientHeight) return;
+  // A message can wrap in a split pane. Leave only the unused space below
+  // the last message so that the oldest visible line starts on a row boundary.
+  const height = feed.clientHeight - parseFloat(getComputedStyle(feed).paddingBottom);
+  const bottom = last.offsetTop + last.offsetHeight;
+  let first = last;
+  while (first.previousElementSibling && bottom-first.previousElementSibling.offsetTop<=height) {
+   first = first.previousElementSibling;
+  }
+  const slack = first.previousElementSibling ? height-(bottom-first.offsetTop) : 0;
+  feed.style.setProperty('--tail',Math.max(0,slack)+'px');
+  feed.scrollTo({top:feed.scrollHeight,behavior:animate&&!reduced.matches?'smooth':'instant'});
+ }
+ function scrollToLatest() {
+  for (const feed of feeds) revealLatest(feed);
+ }
+ function addEntry([at,source,message,index]) {
+  const item = findings[index];
+  if (item) {
+   count++;
+   const chip = find('#phase-counts .'+item.level.toLowerCase());
+   chip.textContent = item.level+' 1';
+   chip.classList.remove('empty');
+   message = item.id+' · '+item.level+' · '+item.title;
+  }
+  for (const feed of feeds) {
+   // Keep the reader's position when they scroll back through older events.
+   const follow = feed.scrollHeight - feed.clientHeight - feed.scrollTop < 10;
+   const line = append(feed,'p');
+   line.dataset.source = source;
+   if (feed.dataset.entries === 'transcript') {
+    append(append(line,'b',source),'time',clock(at));
+   } else {
+    append(line,'time',clock(at));
+    const stage = at===total ? durations.length : starts.findIndex(t=>t>at);
+    append(line,'b',feed.id==='pipeline-log' ? two(stage) : source);
+   }
+   append(line,'span',message);
+   if (follow) revealLatest(feed,true);
+  }
+ }
+ function drawReplay(force=false) {
+  const previous = current, previousCount = count;
+  current = 0;
+  while (current<durations.length-1 && starts[current+1]<=position) current++;
+  const completed = position === total;
+  const progress = Math.floor(100*position/total);
+  const time = '00:'+elapsed(position);
+  for (const el of dialog.querySelectorAll('[data-elapsed]')) el.textContent = time;
+  for (const el of dialog.querySelectorAll('[data-percent]')) el.textContent = progress+'%';
+  for (const track of tracks) {
+   track.setAttribute('aria-valuenow',progress);
+   const bounds = track.children.length===1 ? [0,total] : [0,starts[3],starts[8],total];
+   [...track.children].forEach((part,i)=>{
+    const length = bounds[i+1]-bounds[i];
+    part.style.flexGrow = length;
+    part.style.setProperty('--fraction',Math.max(0,Math.min(1,(position-bounds[i])/length)));
+   });
+  }
+  while (nextEntry<entries.length && entries[nextEntry][0]<=position) addEntry(entries[nextEntry++]);
+  steps[current].time.textContent = elapsed(position-starts[current]);
+  if (!force && current===previous && previousCount===count && !completed) return;
+
+  find('#run-count').textContent = two(count);
+  find('#history-count').textContent = count;
+  find('#run-stage').textContent = stageLabel(current);
+  find('#agent-stage').textContent = '단계 '+stageLabel(current);
+  steps.forEach(({button,label,time,part},i)=>{
+   const state = i<current || completed ? '완료' : i===current ? '진행 중' : '대기';
+   button.classList.toggle('waiting',i>current);
+   button.setAttribute('aria-current',i===current&&!completed?'step':'false');
+   button.setAttribute('aria-label',two(i+1)+'단계 · '+state);
+   label.textContent = state;
+   time.textContent = i>current ? '--:--' : elapsed(i===current ? position-starts[i] : durations[i]);
+   part.classList.toggle('passed',i<current||completed);
+  });
+  showStep();
+ }
+ function tick() {
+  position = Math.min(total,Math.floor((performance.now()-startedAt)*speed/1000));
+  drawReplay();
+  if (position===total) syncReplay();
+ }
+ function syncReplay() {
+  const completed = position===total;
+  const playing = dialog.open && !document.hidden &&
+   (page==='progress'||page==='agents') && !completed && !paused;
+  if (playing && !timer) {
+   startedAt = performance.now()-position*1000/speed;
+   timer = setInterval(tick,200);
+  } else if (!playing && timer) {
+   clearInterval(timer);
+   timer = undefined;
+  }
+  const state = completed?'완료':playing?'실행 중':position?'일시 정지':'준비';
+  dialog.classList.toggle('playing',playing);
+  for (const el of dialog.querySelectorAll('.play-state,[data-session]')) el.textContent = state;
+  for (const button of dialog.querySelectorAll('.play-toggle')) {
+   button.textContent = completed?'다시 재생':playing?'일시 정지':position?'이어 재생':'재생';
+  }
+ }
+ function resetReplay(autoplay) {
+  clearInterval(timer);
+  timer = undefined;
+  position = current = nextEntry = count = 0;
+  pinned = null;
+  stepView = 'log';
+  paused = !autoplay;
+  for (const feed of feeds) {
+   feed.replaceChildren();
+   feed.style.removeProperty('--tail');
+  }
+  for (const chip of find('#phase-counts').children) {
+   chip.textContent = chip.dataset.level+' 0';
+   chip.classList.add('empty');
+  }
+  drawReplay(true);
+  syncReplay();
+ }
+ document.addEventListener('visibilitychange',syncReplay);
+ reduced.addEventListener('change',()=>{
+  if (reduced.matches) {
+   paused = true;
+   syncReplay();
+  }
+ });
  function showLog(name) {
   choose('data-log',name);
   for (const group of dialog.querySelectorAll('[data-entries]')) group.hidden = group.dataset.entries !== name;
+  scrollToLatest();
  }
  function setExpanded(active) {
   dialog.classList.toggle('expanded',active);
@@ -211,11 +399,9 @@
   selected = findings[0].id;
   clearFilters();
   reportMode = 'all';
-  step = durations.length-1;
-  stepView = 'times';
   updateRows();
   showLog('transcript');
-  showStep();
+  resetReplay(!reduced.matches);
  }
  buildRows();
  buildSteps();
@@ -242,9 +428,26 @@
    updateRows();
    if (!level) find('[data-severity="ALL"]').focus();
   }
-  if (stage !== undefined || view) {
-   if (view) stepView = view; else step = Number(stage);
+  if (button.matches('.play-restart,.play-toggle')) {
+   if (button.matches('.play-restart') || position===total) resetReplay(true);
+   else {
+    paused = !paused;
+    syncReplay();
+   }
+  }
+  if (stage !== undefined || view || button.id==='follow-step') {
+   if (stage !== undefined) {
+    pinned = Number(stage);
+    if (stepView==='log') stepView = 'times';
+   }
+   if (view) stepView = view;
+   if (button.id==='follow-step') {
+    pinned = null;
+    stepView = 'log';
+    find('[data-step-view="log"]').focus({preventScroll:true});
+   }
    showStep();
+   if (stepView==='log') scrollToLatest();
   }
   if (reportView) {
    reportMode = reportView;

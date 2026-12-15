@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="강문식의 보안 포트폴리오. AI 버그바운티 오케스트레이터 HAUNT의 여섯 가지 화면 구성, 웹·모바일 보안 보고서, AI 도구 활용 기록을 소개합니다."><meta name="theme-color" content="#0f1412"><title>강문식 | 보안 포트폴리오 · HAUNT AI 버그바운티 오케스트레이터</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="styles.css?v=20261215-haunt-4"><script src="common.js?v=20261215-haunt-4" defer></script><script src="app.js?v=20261215-haunt-4" defer></script><link rel="stylesheet" href="assets/haunt/preview.css?v=5"><script src="assets/haunt/preview.js?v=5" defer></script></head><body id="home"><a class="skip-link" href="#main">본문으로 이동</a><header class="site-header"><div class="page-shell header-inner"><a class="brand" href="./"><span class="brand-mark">K</span><span>강문식<small>Security Portfolio</small></span></a><button class="menu-toggle" data-menu-button aria-expanded="false" aria-controls="site-menu" aria-label="메뉴 열기">☰</button><nav id="site-menu" aria-label="주요 메뉴"><a href="./#haunt">HAUNT</a><a href="./#haunt-views">화면 구성</a><a href="./#projects">대표 문서</a><a href="./#ai">AI 경험</a><a href="./#reports">전체 자료</a><a href="./#docs">치트시트</a><a href="./#about">교육·연락</a></nav></div></header><main id="main">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="강문식의 보안 포트폴리오. AI 버그바운티 오케스트레이터 HAUNT의 여섯 가지 화면 구성, 웹·모바일 보안 보고서, AI 도구 활용 기록을 소개합니다."><meta name="theme-color" content="#0f1412"><title>강문식 | 보안 포트폴리오 · HAUNT AI 버그바운티 오케스트레이터</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="styles.css?v=20261215-haunt-4"><script src="common.js?v=20261215-haunt-4" defer></script><script src="app.js?v=20261215-haunt-4" defer></script><link rel="stylesheet" href="assets/haunt/preview.css?v=6"><script src="assets/haunt/preview.js?v=6" defer></script></head><body id="home"><a class="skip-link" href="#main">본문으로 이동</a><header class="site-header"><div class="page-shell header-inner"><a class="brand" href="./"><span class="brand-mark">K</span><span>강문식<small>Security Portfolio</small></span></a><button class="menu-toggle" data-menu-button aria-expanded="false" aria-controls="site-menu" aria-label="메뉴 열기">☰</button><nav id="site-menu" aria-label="주요 메뉴"><a href="./#haunt">HAUNT</a><a href="./#haunt-views">화면 구성</a><a href="./#projects">대표 문서</a><a href="./#ai">AI 경험</a><a href="./#reports">전체 자료</a><a href="./#docs">치트시트</a><a href="./#about">교육·연락</a></nav></div></header><main id="main">
 <section class="intro" id="haunt" aria-labelledby="intro-title">
  <div class="page-shell intro-layout">
   <div class="project-lead">
@@ -120,14 +120,14 @@
     </div>
    </section>
    <section data-view="progress" class="record" aria-label="파이프라인 실행 기록" hidden>
-    <div class="run-heading"><h3>Pipeline <small>실행 #08 · 대상 01</small></h3><span>● 실행 완료</span></div>
+    <div class="run-heading"><h3>Pipeline <small>실행 #08 · 30배속</small></h3><div class="replay-tools"></div></div>
     <dl class="readouts">
-     <div><dt>현재 단계</dt><dd>11 / 11</dd></div>
-     <div><dt>진행률</dt><dd>100%</dd></div>
-     <div><dt>경과 시간</dt><dd>00:18:24</dd></div>
-     <div><dt>발견 항목</dt><dd>03</dd></div>
+     <div><dt>현재 단계</dt><dd id="run-stage"></dd></div>
+     <div><dt>진행률</dt><dd data-percent></dd></div>
+     <div><dt>경과 시간</dt><dd data-elapsed></dd></div>
+     <div><dt>발견 항목</dt><dd id="run-count"></dd></div>
     </dl>
-    <div class="stage-strip" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="replay-track stage-strip" role="progressbar" aria-label="Pipeline 진행률"><i></i><i></i><i></i></div>
     <div class="record-pair stage-pair">
      <div class="record-card">
       <h4>PIPELINE <small>단계별 소요 시간</small></h4>
@@ -136,11 +136,13 @@
      <div class="record-card">
       <h4>STEP DETAIL <small id="detail-number"></small></h4>
       <div class="record-switch" role="group" aria-label="단계 상세 보기">
-       <button data-step-view="times" aria-pressed="true">진행</button>
+       <button data-step-view="times" aria-pressed="false">진행</button>
        <button data-step-view="results" aria-pressed="false">결과</button>
-       <button data-step-view="log" aria-pressed="false">로그</button>
+       <button data-step-view="log" aria-pressed="true">실행 로그</button>
+       <button id="follow-step" hidden>현재 단계로 ↩</button>
       </div>
-      <div id="step-record" aria-live="polite"></div>
+      <div id="step-record" hidden></div>
+      <div id="pipeline-log" class="event-log replay-feed" role="log" aria-label="Pipeline 실행 로그" tabindex="0"></div>
       <div class="time-scale">
        <div id="step-timeline" aria-hidden="true"></div>
        <div><time>11:20:00</time><span>전체 경과 시간</span><time>11:38:24</time></div>
@@ -238,14 +240,14 @@
     </div>
    </section>
    <section data-view="agents" class="record" aria-label="Decepticon 활동 이력" hidden>
-    <div class="run-heading"><h3>Decepticon <small>실행 #08 · 대상 01</small></h3><span>● 세션 완료</span></div>
+    <div class="run-heading"><h3>Decepticon <small>실행 #08 · 30배속</small></h3><div class="replay-tools"></div></div>
     <div class="phase-line">
-     <b>PHASE</b><meter max="100" value="100" aria-label="완료"></meter><span>100%</span><span>00:18:24</span>
+     <b>PHASE</b><div class="replay-track" role="progressbar" aria-label="Decepticon 진행률"><i></i></div><span data-percent></span><span data-elapsed></span>
      <div id="phase-counts" aria-label="심각도별 건수"></div>
     </div>
     <div class="record-pair agent-pair">
      <div class="record-card">
-      <h4>AGENT <small>기록 보기</small></h4>
+      <h4>AGENT <small id="agent-stage"></small></h4>
       <div class="record-switch agent-switch" role="group" aria-label="활동 기록 종류">
        <button data-log="transcript" aria-pressed="true">Transcript</button>
        <button data-log="log" aria-pressed="false">Log</button>
@@ -254,32 +256,24 @@
        <button data-log="blue" aria-pressed="false">Blue Team</button>
        <button data-log="plugins" aria-pressed="false">플러그인</button>
       </div>
-      <div data-entries="transcript" class="transcript">
-       <p><b>SYSTEM <time>11:20:00</time></b>대상 01 · 실행 #08 기록을 열었습니다.</p>
-       <p><b>DECEPTICON <time>11:38:24</time></b>실행을 마쳤습니다. 발견 항목은 3건입니다.</p>
-       <p><b>FINDINGS</b>HIGH 1건 · MEDIUM 1건 · LOW 1건</p>
-      </div>
-      <div data-entries="log" class="event-log" hidden>
-       <p><time>11:20:00</time> 세션 시작</p>
-       <p><time>11:38:24</time> 발견 항목 3건 기록</p>
-       <p><time>11:38:24</time> 세션 종료</p>
-      </div>
+      <div data-entries="transcript" class="transcript replay-feed" role="log" aria-label="에이전트 활동" tabindex="0"></div>
+      <div data-entries="log" class="event-log replay-feed" role="log" aria-label="세션 로그" tabindex="0" hidden></div>
       <dl data-entries="state" class="record-fields" hidden>
        <div><dt>에이전트</dt><dd>Decepticon</dd></div>
-       <div><dt>상태</dt><dd class="done">완료</dd></div>
-       <div><dt>경과 시간</dt><dd>00:18:24</dd></div>
-       <div><dt>검토 진행</dt><dd data-fraction></dd></div>
+       <div><dt>상태</dt><dd class="done" data-session></dd></div>
+       <div><dt>경과 시간</dt><dd data-elapsed></dd></div>
+       <div><dt>최종 결과 검토</dt><dd data-fraction></dd></div>
       </dl>
       <div data-entries="history" hidden>
        <table class="record-table"><thead><tr><th>실행</th><th>시작</th><th>상태</th><th>건수</th></tr></thead>
-        <tbody><tr><td>#08</td><td>11:20</td><td class="done">완료</td><td>3</td></tr></tbody>
+        <tbody><tr><td>#08</td><td>11:20</td><td class="done" data-session></td><td id="history-count"></td></tr></tbody>
        </table>
       </div>
       <p data-entries="blue" class="no-records" hidden>이 예시에는 Blue Team 기록이 없습니다.</p>
       <p data-entries="plugins" class="no-records" hidden>이 예시에는 플러그인 기록이 없습니다.</p>
      </div>
      <div class="record-card">
-      <h4>FINDINGS <small>3건</small></h4>
+      <h4>FINDINGS <small>최종 결과 · 3건</small></h4>
       <table class="record-table"><thead><tr><th>심각도</th><th>항목</th><th>상태</th></tr></thead><tbody id="agent-rows"></tbody></table>
       <div data-finding-detail></div>
       <button class="record-action" data-page="checks">선택한 항목 검토 →</button>
