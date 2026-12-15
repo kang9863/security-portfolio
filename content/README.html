@@ -1,39 +1,33 @@
 <h1 id="section-1">강문식 · 보안 포트폴리오</h1>
 <p><a href="https://kang9863.github.io/security-portfolio/">포트폴리오 보기</a> · <a href="https://kang9863.github.io/security-portfolio/#reports">전체 자료 검색</a> · <a href="viewer.html?file=SECURITY.md">공개 기준</a></p>
-<p>웹과 모바일 보안을 공부하는 강문식입니다. 여러 AI 에이전트의 작업을 조율하고 제가 검토할 결과를 한곳에 모으기 위해 <strong>AI 버그바운티 오케스트레이터 HAUNT</strong>를 만들었습니다.</p>
+<p>웹과 모바일 보안을 공부하는 강문식입니다. 보안 분석 보고서, AI 도구 구성과 개인 프로젝트를 정리했습니다.</p>
 <h2 id="section-2">HAUNT · AI 버그바운티 오케스트레이터</h2>
-<p>에이전트가 작업을 마쳐도 제가 결과를 검토하는 일은 남습니다. HAUNT에서는 <strong>작업의 진행 상태</strong>와 <strong>검토가 필요한 항목</strong>을 구분합니다. 진행 중인 작업은 Pipeline에서, 항목별 근거는 Findings에서, 정리한 내용은 Report에서 확인합니다.</p>
-<p><a href="viewer.html?file=reports/haunt-dashboard.md"><img src="assets/haunt/orchestration.svg" alt="HAUNT를 중심으로 연결된 AI 에이전트, 진행 상황, 결과 검토, 보고서"></a></p>
-<p><a href="viewer.html?file=reports/haunt-dashboard.md">프로젝트 소개와 설계 결정</a> · <a href="assets/haunt/dashboard-wide.png">넓은 창</a> · <a href="assets/haunt/dashboard-split.png">분할 창</a></p>
-<p>저는 첫 화면에 어떤 정보를 남길지 정하고, 실제 사용 중 발견한 문제를 정리했습니다. Python·Textual 표시 코드와 TCSS 수정, 화면 크기별 테스트에 Codex를 활용했습니다. 공개한 화면에는 예시 데이터만 사용했습니다.</p>
-<h2 id="section-3">트러블슈팅</h2>
+<p>Python과 Textual로 만든 개인 프로젝트입니다. 터미널에서 AI 에이전트의 활동과 작업의 진행 상황을 확인하고, 발견 항목의 검토 상태와 보고서를 함께 관리합니다.</p>
+<p><a href="viewer.html?file=reports/haunt-dashboard.md"><img src="assets/haunt/orchestration.svg" alt="HAUNT의 AI 에이전트, 진행 상황, 결과 검토, 보고서"></a></p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
-<th>문제</th>
-<th>확인한 내용</th>
-<th>상태</th>
+<th>화면</th>
+<th>구성</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="viewer.html?file=reports/haunt-layout.md">카드 아래 테두리가 잘림</a></td>
-<td>6행짜리 영역에 7행 카드가 있었습니다. 높이와 여백을 정리해 예시 화면 하단을 45행에서 22행으로 줄였습니다.</td>
-<td>렌더링 확인</td>
+<td>Dashboard · Pipeline</td>
+<td>실행 요약, 단계별 진행 상황, 토큰과 예산</td>
 </tr>
 <tr>
-<td><a href="viewer.html?file=reports/haunt-scrollbar.md">스크롤바 끝에 가는 선이 남음</a></td>
-<td>손잡이를 한 칸 단위로 그리고 가로·세로 드래그와 트랙 클릭을 확인했습니다.</td>
-<td>표시·입력 확인</td>
+<td>Findings · Targets</td>
+<td>발견 항목과 심각도, 등록 대상과 프로그램 범위</td>
 </tr>
 <tr>
-<td><a href="viewer.html?file=reports/haunt-tab-input.md">상단 탭을 눌러도 전환되지 않음</a></td>
-<td>별도 환경에서 좌표 단위가 다르면 클릭이 한 줄 위에 도달하는 현상을 재현했습니다.</td>
-<td>원래 환경 재확인 필요</td>
+<td>Report · Decepticon</td>
+<td>보고서 미리보기, AI 에이전트의 상태와 활동 기록</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-4">학습과 개발 기록</h2>
+<p><a href="viewer.html?file=reports/haunt-dashboard.md">프로젝트 구성</a> · <a href="https://kang9863.github.io/security-portfolio/#haunt-views">여섯 탭 체험하기</a> · <a href="assets/haunt/dashboard-wide.png?v=4">넓은 창</a> · <a href="assets/haunt/dashboard-split.png?v=4">분할 창</a></p>
+<h2 id="section-3">학습과 개발 기록</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -61,7 +55,7 @@
 </tbody>
 </table></div>
 <p>교육·CTF 실습과 개인 개발 기록은 공개 가능한 범위로 한정했습니다. 실제 서비스 식별자, 인증 정보와 원본 수료증은 올리지 않습니다.</p>
-<h2 id="section-5">보고서 목록</h2>
+<h2 id="section-4">보고서 목록</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -177,7 +171,7 @@
 </tbody>
 </table></div>
 <hr>
-<h2 id="section-6">치트시트</h2>
+<h2 id="section-5">치트시트</h2>
 <ul>
 <li><a href="viewer.html?file=cheatsheets/field-cheatsheet.md">실전 사용 치트시트</a></li>
 <li><a href="viewer.html?file=cheatsheets/web-pentest-checklist.md">Web Pentest Checklist</a></li>
@@ -188,7 +182,7 @@
 <li><a href="viewer.html?file=cheatsheets/ida-shortcuts.md">IDA Free / 바이너리 분석</a></li>
 </ul>
 <hr>
-<h2 id="section-7">AI 도구와 프로젝트 기록</h2>
+<h2 id="section-6">AI 도구와 프로젝트 기록</h2>
 <ul>
 <li><a href="viewer.html?file=reports/juice-shop-team-project.md">OWASP Juice Shop 팀 프로젝트와 AI 도구 활용</a></li>
 <li><a href="viewer.html?file=reports/multi-llm-mcp-workbench.md">Multi LLM MCP 분석 워크벤치 구성</a></li>
@@ -198,7 +192,7 @@
 <li><a href="viewer.html?file=reports/ai-role-orchestration-design.md">AI 역할 분담과 검토 흐름 설계</a></li>
 <li><a href="viewer.html?file=reports/ai-quant-orchestrator-design.md">AI 퀀트 오케스트레이터 구조 설계</a></li>
 </ul>
-<h2 id="section-8">구성</h2>
+<h2 id="section-7">구성</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>

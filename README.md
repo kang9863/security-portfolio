@@ -2,25 +2,21 @@
 
 [포트폴리오 보기](https://kang9863.github.io/security-portfolio/) · [전체 자료 검색](https://kang9863.github.io/security-portfolio/#reports) · [공개 기준](SECURITY.md)
 
-웹과 모바일 보안을 공부하는 강문식입니다. 여러 AI 에이전트의 작업을 조율하고 제가 검토할 결과를 한곳에 모으기 위해 **AI 버그바운티 오케스트레이터 HAUNT**를 만들었습니다.
+웹과 모바일 보안을 공부하는 강문식입니다. 보안 분석 보고서, AI 도구 구성과 개인 프로젝트를 정리했습니다.
 
 ## HAUNT · AI 버그바운티 오케스트레이터
 
-에이전트가 작업을 마쳐도 제가 결과를 검토하는 일은 남습니다. HAUNT에서는 **작업의 진행 상태**와 **검토가 필요한 항목**을 구분합니다. 진행 중인 작업은 Pipeline에서, 항목별 근거는 Findings에서, 정리한 내용은 Report에서 확인합니다.
+Python과 Textual로 만든 개인 프로젝트입니다. 터미널에서 AI 에이전트의 활동과 작업의 진행 상황을 확인하고, 발견 항목의 검토 상태와 보고서를 함께 관리합니다.
 
-[![HAUNT를 중심으로 연결된 AI 에이전트, 진행 상황, 결과 검토, 보고서](assets/haunt/orchestration.svg)](reports/haunt-dashboard.md)
+[![HAUNT의 AI 에이전트, 진행 상황, 결과 검토, 보고서](assets/haunt/orchestration.svg)](reports/haunt-dashboard.md)
 
-[프로젝트 소개와 설계 결정](reports/haunt-dashboard.md) · [넓은 창](assets/haunt/dashboard-wide.png) · [분할 창](assets/haunt/dashboard-split.png)
+| 화면 | 구성 |
+| --- | --- |
+| Dashboard · Pipeline | 실행 요약, 단계별 진행 상황, 토큰과 예산 |
+| Findings · Targets | 발견 항목과 심각도, 등록 대상과 프로그램 범위 |
+| Report · Decepticon | 보고서 미리보기, AI 에이전트의 상태와 활동 기록 |
 
-저는 첫 화면에 어떤 정보를 남길지 정하고, 실제 사용 중 발견한 문제를 정리했습니다. Python·Textual 표시 코드와 TCSS 수정, 화면 크기별 테스트에 Codex를 활용했습니다. 공개한 화면에는 예시 데이터만 사용했습니다.
-
-## 트러블슈팅
-
-| 문제 | 확인한 내용 | 상태 |
-| --- | --- | --- |
-| [카드 아래 테두리가 잘림](reports/haunt-layout.md) | 6행짜리 영역에 7행 카드가 있었습니다. 높이와 여백을 정리해 예시 화면 하단을 45행에서 22행으로 줄였습니다. | 렌더링 확인 |
-| [스크롤바 끝에 가는 선이 남음](reports/haunt-scrollbar.md) | 손잡이를 한 칸 단위로 그리고 가로·세로 드래그와 트랙 클릭을 확인했습니다. | 표시·입력 확인 |
-| [상단 탭을 눌러도 전환되지 않음](reports/haunt-tab-input.md) | 별도 환경에서 좌표 단위가 다르면 클릭이 한 줄 위에 도달하는 현상을 재현했습니다. | 원래 환경 재확인 필요 |
+[프로젝트 구성](reports/haunt-dashboard.md) · [여섯 탭 체험하기](https://kang9863.github.io/security-portfolio/#haunt-views) · [넓은 창](assets/haunt/dashboard-wide.png) · [분할 창](assets/haunt/dashboard-split.png)
 
 ## 학습과 개발 기록
 

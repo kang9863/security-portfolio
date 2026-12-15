@@ -5,7 +5,7 @@
       "id": "haunt-dashboard",
       "file": "reports/haunt-dashboard.md",
       "title": "HAUNT · AI 버그바운티 오케스트레이터",
-      "summary": "여러 AI 에이전트의 작업을 조율하고, 진행 상태와 사람이 검토할 결과를 구분해 보고서로 정리하는 개인 프로젝트입니다.",
+      "summary": "여섯 개 탭에서 AI 에이전트의 활동, 단계별 진행 상황, 발견 항목과 보고서를 관리합니다.",
       "type": "report",
       "tags": [
         "engineering",
@@ -14,83 +14,12 @@
       "label": "개인 프로젝트",
       "note": "",
       "headings": [
-        "작업 완료와 검토 완료를 구분한 이유",
-        "대시보드에 남긴 두 숫자",
-        "창 크기에 따른 배치",
-        "디자인에서 바꾼 세 가지",
-        "제 역할과 AI를 활용한 부분",
-        "세 가지 문제와 검증 범위",
-        "다음에 확인할 것"
+        "여섯 개 탭의 역할",
+        "실행 상태와 검토 상태"
       ],
-      "minutes": 3,
+      "minutes": 1,
       "content": "content/haunt-dashboard.html",
-      "keywords": "HAUNT AI 버그바운티 오케스트레이터 버그 바운티 AI Bug Bounty Orchestrator 멀티 에이전트 오케스트레이션 Python Textual TCSS Herdr 대시보드 TUI 작업 완료와 검토 완료를 구분한 이유 대시보드에 남긴 두 숫자 창 크기에 따른 배치 디자인에서 바꾼 세 가지 제 역할과 AI를 활용한 부분 세 가지 문제와 검증 범위 다음에 확인할 것",
-      "origin": "개인 개발 기록 · 2026.12"
-    },
-    {
-      "id": "haunt-layout",
-      "file": "reports/haunt-layout.md",
-      "title": "카드 아래 테두리가 한 줄씩 잘린 이유",
-      "summary": "카드와 부모 행의 높이를 비교하고, 같은 데이터로 하단 영역이 45행에서 22행으로 줄어든 과정을 기록했습니다.",
-      "type": "report",
-      "tags": [
-        "engineering",
-        "troubleshooting"
-      ],
-      "label": "트러블슈팅",
-      "note": "",
-      "headings": [
-        "원인과 수정",
-        "같은 데이터로 전후 비교",
-        "창을 좁혔다가 다시 넓히기"
-      ],
-      "minutes": 1,
-      "content": "content/haunt-layout.html",
-      "keywords": "HAUNT Textual 레이아웃 잘림 layout resize 원인과 수정 같은 데이터로 전후 비교 창을 좁혔다가 다시 넓히기",
-      "origin": "개인 개발 기록 · 2026.12"
-    },
-    {
-      "id": "haunt-scrollbar",
-      "file": "reports/haunt-scrollbar.md",
-      "title": "스크롤바 아래에 남는 가느다란 선",
-      "summary": "손잡이 아래의 선을 없애기 위해 표시 단위를 바꾸고, 세 가지 창 크기에서 드래그와 클릭을 확인했습니다.",
-      "type": "report",
-      "tags": [
-        "engineering",
-        "troubleshooting"
-      ],
-      "label": "트러블슈팅",
-      "note": "",
-      "headings": [
-        "비교한 두 가지 표현",
-        "검증한 동작",
-        "남은 한계"
-      ],
-      "minutes": 1,
-      "content": "content/haunt-scrollbar.html",
-      "keywords": "HAUNT Textual 스크롤바 scrollbar drag 비교한 두 가지 표현 검증한 동작 남은 한계",
-      "origin": "개인 개발 기록 · 2026.12"
-    },
-    {
-      "id": "haunt-tab-input",
-      "file": "reports/haunt-tab-input.md",
-      "title": "상단 탭을 눌렀는데 한 줄 위가 선택됐다",
-      "summary": "클릭 좌표가 달라지는 조건을 별도 터미널에서 재현했습니다. 처음 발생한 창에서는 재확인이 필요합니다.",
-      "type": "report",
-      "tags": [
-        "engineering",
-        "troubleshooting"
-      ],
-      "label": "트러블슈팅",
-      "note": "원래 환경에서의 해결 여부는 아직 확인하지 못했습니다.",
-      "headings": [
-        "같은 클릭을 세 환경에서 비교",
-        "왜 호환 설정을 적용했나",
-        "확인한 사실과 남은 질문"
-      ],
-      "minutes": 1,
-      "content": "content/haunt-tab-input.html",
-      "keywords": "HAUNT Textual Herdr click input 좌표 클릭 탭 같은 클릭을 세 환경에서 비교 왜 호환 설정을 적용했나 확인한 사실과 남은 질문",
+      "keywords": "HAUNT AI 버그바운티 오케스트레이터 AI Bug Bounty Orchestrator Python Textual TCSS Dashboard Pipeline Findings Targets Report Decepticon 여섯 개 탭의 역할 실행 상태와 검토 상태",
       "origin": "개인 개발 기록 · 2026.12"
     },
     {
@@ -366,7 +295,7 @@
       "id": "README",
       "file": "README.md",
       "title": "강문식 · 보안 포트폴리오",
-      "summary": "AI 버그바운티 오케스트레이터 HAUNT와 트러블슈팅 세 편, 웹·모바일 보안 보고서와 AI 도구 활용 기록을 모았습니다.",
+      "summary": "HAUNT 구성과 웹·모바일 보안 보고서, AI 도구 활용 기록, 교육 이력을 모았습니다.",
       "type": "guide",
       "tags": [
         "meta"
@@ -375,7 +304,6 @@
       "note": "",
       "headings": [
         "HAUNT · AI 버그바운티 오케스트레이터",
-        "트러블슈팅",
         "학습과 개발 기록",
         "보고서 목록",
         "치트시트",
@@ -384,7 +312,7 @@
       ],
       "minutes": 5,
       "content": "content/README.html",
-      "keywords": "포트폴리오 HAUNT · AI 버그바운티 오케스트레이터 트러블슈팅 학습과 개발 기록 보고서 목록 치트시트 AI 도구와 프로젝트 기록 구성",
+      "keywords": "포트폴리오 HAUNT · AI 버그바운티 오케스트레이터 학습과 개발 기록 보고서 목록 치트시트 AI 도구와 프로젝트 기록 구성",
       "origin": "기존 공개 문서 보강"
     },
     {

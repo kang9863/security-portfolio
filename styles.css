@@ -134,23 +134,23 @@ html:has(.preview[open]) {overflow:hidden}
 .switch button {border:none;padding:6px 13px;border-radius:6px;color:var(--muted);font-size:13px;font-weight:600;background:transparent}
 .switch button[aria-pressed="true"] {color:#a3f9c7;background:#254934}
 .switch button:hover {color:white}
-.issue-list {border-top:1px solid var(--line)}
-.issue-list a {
- display:grid;
- grid-template-columns:40px 1fr auto 24px;
- gap:24px;
- align-items:center;
- padding:24px 10px;
- border-bottom:1px solid var(--line);
+/* Direct links to the six portfolio views. */
+.view-links {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.view-links button {
+ position:relative;text-align:left;border:1px solid var(--line);border-radius:10px;
+ color:var(--text);background:var(--panel);padding:22px;
+ font:700 19px/1.4 ui-monospace,Menlo,monospace;
 }
-.issue-id {color:var(--green);font:600 15px ui-monospace,monospace}
-.issue-list a:hover {background:#18281f}
-.issue-list h3 {font-size:19px;letter-spacing:-.025em}
-.issue-list p {margin-top:6px;color:var(--muted);font-size:14px}
-.issue-arrow {font-size:18px;color:var(--muted)}
-.result {color:var(--green);font-size:12px;font-weight:600;white-space:nowrap}
-.result::before {content:"";display:inline-block;width:6px;height:6px;margin:0 7px 2px 0;border-radius:50%;background:currentColor}
-.result.pending {color:var(--amber)}
+.view-links button:hover {border-color:var(--green);background:var(--panel2)}
+.view-links button::after {content:"↗";position:absolute;top:20px;right:18px;color:var(--green)}
+.view-links span {color:var(--green);font:600 13px ui-monospace,monospace;margin-right:12px}
+.view-links small {display:block;font:14px/1.6 var(--font);color:var(--muted);margin-top:9px;word-break:keep-all}
+@media(max-width:950px){.view-links {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .view-links {grid-template-columns:1fr;gap:9px}
+ .view-links button {font-size:17px;padding:16px}
+ .view-links small {margin-top:5px}
+}
 .history {list-style:none;padding:0;margin:23px 0 6px;border-top:1px solid var(--line)}
 .history li {display:grid;grid-template-columns:94px 1fr;align-items:baseline;gap:10px;font-size:14px;padding:12px 0;border-bottom:1px solid var(--line);word-break:keep-all}
 .history li>:first-child {font:12px ui-monospace,monospace;color:var(--green)}
@@ -167,7 +167,6 @@ html:has(.preview[open]) {overflow:hidden}
  .intro h1 span {font-size:88px}
  .project-map {width:min(100%,540px);justify-self:center}
  .intro-text {max-width:620px}
- .issue-list a {gap:14px;grid-template-columns:29px 1fr auto 15px}
  .header-inner nav {gap:14px}
 }
 @media (max-width:760px) {
@@ -186,11 +185,7 @@ html:has(.preview[open]) {overflow:hidden}
  .preview-bar {padding:9px 12px}
  .preview-foot {padding:10px 12px}
  .switch button {padding:7px 10px;font-size:12px}
- .issue-list a {grid-template-columns:24px 1fr 18px;align-items:baseline;padding:19px 0;gap:10px}
- .issue-list h3 {font-size:17px}
- .issue-list p,.section-heading>p:last-child:not(.eyebrow) {font-size:14px}
- .issue-arrow {grid-row:1;grid-column:3}
- .result {grid-row:2;grid-column:2}
+ .section-heading>p:last-child:not(.eyebrow) {font-size:14px}
  .featured-card {min-height:0}
  .card-top {display:flex;align-items:center}
  .card-label {margin:0}
